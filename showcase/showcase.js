@@ -251,8 +251,36 @@
       return '<optgroup label="' + esc(s.label) + '">' + list.map(function (p) { return '<option value="' + esc(p.id) + '"' + (p.id === me ? ' selected' : '') + '>' + esc(p.name) + '</option>'; }).join('') + '</optgroup>';
     }).join('');
     $('#whoErr').hidden = true;
+    whoPreview();
     afterWho = then || null;
     openDlg($('#who'));
+  }
+  function whoPreview() {
+    var p = byId($('#whoSel').value), box = $('#whoPreview');
+    if (!p) { box.hidden = true; return; }
+    var sec = SEC[p.section] ? SEC[p.section].label : p.section;
+    box.innerHTML = esc(p.name) + ' · ' + esc(sec) + ' · ' + (p.status === 'pending' ? 'no agent registered yet' : 'your agent: <b>' + esc(p.agent) + '</b>');
+    box.hidden = false;
+  }
+  $('#whoSel').addEventListener('change', whoPreview);
+  /* reviews saved under a wrong name follow the student to the right one: re-saved under the new
+     reviewer id, then removed from the old path (same browser id, so the rules allow both) */
+  function moveReviews(from, to) {
+    var mine = ratedAll[from] || {}, ids = Object.keys(mine).filter(function (id) { return byId(id); });
+    if (!db || !ids.length) return;
+    var moved = 0, jobs = ids.map(function (id) {
+      var v = mine[id];
+      var p = (id === to || !v || typeof v !== 'object')
+        ? Promise.resolve()
+        : db.ref('reviews/' + id + '/' + to + '/' + rid).set({ works: v.works, unfair: v.unfair, useful: v.useful, improve: v.improve || '', liked: v.liked || '', t: firebase.database.ServerValue.TIMESTAMP }).then(function () { rated[id] = v; moved++; });
+      return p.then(function () { return db.ref('reviews/' + id + '/' + from + '/' + rid).set(null); }).then(function () { delete mine[id]; }).catch(function () { /* keep the old copy if the move failed */ });
+    });
+    Promise.all(jobs).then(function () {
+      if (!Object.keys(mine).length) delete ratedAll[from];
+      ratedAll[me] = rated; lsSet(LS.rated, ratedAll);
+      if (moved) toast(moved + (moved === 1 ? ' review moved to ' : ' reviews moved to ') + byId(to).name + '.');
+      render();
+    });
   }
   var rateBooth = null;
   function showErr(msg) { var e = $('#rateErr'); e.textContent = msg; e.hidden = false; }
@@ -287,8 +315,10 @@
     e.preventDefault();
     var v = $('#whoSel').value;
     if (!byId(v)) { $('#whoErr').hidden = false; return; }
+    var old = me;
     me = v; lsSet(LS.me, me); rated = ratedAll[me] || {};
     $('#who').close();
+    if (old && old !== me && ratedAll[old] && Object.keys(ratedAll[old]).length) moveReviews(old, me);
     var sec = mySection();
     if (sec && state.section !== sec) setSection(sec); else render();
     if (afterWho) { var f = afterWho; afterWho = null; f(); }
