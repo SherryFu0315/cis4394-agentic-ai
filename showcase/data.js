@@ -1,12 +1,12 @@
 window.SHOWCASE_DATA = {
- "generated": "2026-12-02 09:55",
+ "generated": "2026-12-02 10:00",
  "sections": [
   {
    "id": "wed",
    "label": "Wednesday 9:30",
    "short": "Wed",
    "total": 44,
-   "live": 41,
+   "live": 42,
    "registered": 0
   },
   {
@@ -14,7 +14,7 @@ window.SHOWCASE_DATA = {
    "label": "Thursday 4:30",
    "short": "Thu",
    "total": 47,
-   "live": 5,
+   "live": 8,
    "registered": 2
   }
  ],
@@ -103,11 +103,11 @@ window.SHOWCASE_DATA = {
    "id": "wed-nayab-butt",
    "section": "wed",
    "name": "Nayab Butt",
-   "agent": "",
-   "slogan": "",
-   "url": "",
+   "agent": "TripSquad",
+   "slogan": "TripSquad — Less planning, more exploring! Your AI-powered travel companion that creates personalized, budget-friendly itineraries tailored to your interests, needs, and next adventure.",
+   "url": "https://tripsquad-letsgogo.ai.studio",
    "note": "",
-   "status": "pending"
+   "status": "live"
   },
   {
    "id": "wed-roselyn-casa",
@@ -235,7 +235,7 @@ window.SHOWCASE_DATA = {
    "name": "Sinan Karim",
    "agent": "Haramain Assist",
    "slogan": "AI translation and assistance for Umrah and Hajj pilgrims in Makkah and Madinah.",
-   "url": "https://c6382ca9172317f57f.gradio.live/",
+   "url": "https://67c07fd8beb4cb2c41.gradio.live/",
    "note": "",
    "status": "live"
   },
@@ -673,11 +673,11 @@ window.SHOWCASE_DATA = {
    "id": "thu-sang-le",
    "section": "thu",
    "name": "Sang Le",
-   "agent": "",
-   "slogan": "",
-   "url": "",
+   "agent": "Grid-AIron",
+   "slogan": "Touch down with statistics through Grid-AIron.",
+   "url": "https://gemini.google.com/customize/skills/d/1IC-luAyAqdxXaLVNJOBGkDt9E22OfZpw?usp=sharing",
    "note": "",
-   "status": "pending"
+   "status": "live"
   },
   {
    "id": "thu-jackson-lindsey",
@@ -763,11 +763,11 @@ window.SHOWCASE_DATA = {
    "id": "thu-haonam-nguyen",
    "section": "thu",
    "name": "Haonam Nguyen",
-   "agent": "",
-   "slogan": "",
-   "url": "",
+   "agent": "Waypoint",
+   "slogan": "Plan any city in minutes: approve the places AI suggests and get a day-by-day itinerary.",
+   "url": "https://bullring-hankering-silent.ngrok-free.dev/",
    "note": "",
-   "status": "pending"
+   "status": "live"
   },
   {
    "id": "thu-emily-nguyen",
@@ -843,11 +843,11 @@ window.SHOWCASE_DATA = {
    "id": "thu-kasheef-richards",
    "section": "thu",
    "name": "Kasheef Richards",
-   "agent": "",
-   "slogan": "",
-   "url": "",
+   "agent": "DAITA",
+   "slogan": "An agentic data science workflow tool",
+   "url": "https://shifter-subtly-speak.ngrok-free.dev",
    "note": "",
-   "status": "pending"
+   "status": "live"
   },
   {
    "id": "thu-myiah-roseman",
