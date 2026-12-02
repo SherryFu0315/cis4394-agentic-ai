@@ -114,6 +114,11 @@
       h += '<p class="slogan">' + esc(p.slogan) + '</p>';
       h += '<p class="by">by ' + esc(p.name) + '</p>';
       if (p.note) h += '<p class="note">Note from the builder: ' + esc(p.note) + '</p>';
+      if (p.images && p.images.length) {
+        h += '<div class="shots">';
+        p.images.forEach(function (src, i) { h += '<a href="' + esc(src) + '" target="_blank" rel="noopener" data-shot="' + esc(p.id) + '"><img src="' + esc(src) + '" alt="Screenshot ' + (i + 1) + ' of ' + esc(p.agent || 'the agent') + '" loading="lazy"></a>'; });
+        h += '</div>';
+      }
     }
     h += '<div class="actions">';
     if (p.status === 'live') {
@@ -373,6 +378,8 @@
       var el = a.closest('.booth'); if (el) el.outerHTML = card(byId(id));
       renderPassport(); return;
     }
+    var s = e.target.closest('a[data-shot]');
+    if (s) { logEv('shot', s.getAttribute('data-shot')); return; }
     var b = e.target.closest('button');
     if (!b) return;
     if (b.hasAttribute('data-rate')) { logEv('rate', b.getAttribute('data-rate')); openRate(b.getAttribute('data-rate')); }

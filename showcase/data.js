@@ -1,12 +1,12 @@
 window.SHOWCASE_DATA = {
- "generated": "2026-12-02 11:47",
+ "generated": "2026-12-02 14:40",
  "sections": [
   {
    "id": "wed",
    "label": "Wednesday 9:30",
    "short": "Wed",
    "total": 44,
-   "live": 42,
+   "live": 43,
    "registered": 0
   },
   {
@@ -14,7 +14,7 @@ window.SHOWCASE_DATA = {
    "label": "Thursday 4:30",
    "short": "Thu",
    "total": 47,
-   "live": 8,
+   "live": 11,
    "registered": 2
   }
  ],
@@ -145,7 +145,7 @@ window.SHOWCASE_DATA = {
    "name": "Innaamin Chowdhury",
    "agent": "Free Sabeel Lillah",
    "slogan": "A Qur'an teacher's assistant in evaluating students and saving data",
-   "url": "https://compact-testimony-catherine-pipes.trycloudflare.com/",
+   "url": "https://a8c02838ef19277fb6.gradio.live/",
    "note": "",
    "status": "live"
   },
@@ -403,11 +403,11 @@ window.SHOWCASE_DATA = {
    "id": "wed-maximilian-shenise",
    "section": "wed",
    "name": "Maximilian Shenise",
-   "agent": "",
-   "slogan": "",
-   "url": "",
+   "agent": "LuxeStyle",
+   "slogan": "Take back your closet",
+   "url": "https://luxestyle-agent-5maeqlcbv77iohivbpvr6d.streamlit.app/",
    "note": "",
-   "status": "pending"
+   "status": "live"
   },
   {
    "id": "wed-dennis-tran",
@@ -463,11 +463,11 @@ window.SHOWCASE_DATA = {
    "id": "thu-numair-abdulle",
    "section": "thu",
    "name": "Numair Abdulle",
-   "agent": "",
-   "slogan": "",
-   "url": "",
+   "agent": "HoopScout",
+   "slogan": "basketball scouting and recruitment system that identifies the best player fit based on performance, playing style and budge",
+   "url": "https://hoopscout-ai.streamlit.app/",
    "note": "",
-   "status": "pending"
+   "status": "live"
   },
   {
    "id": "thu-estela-acosta-herrera",
@@ -733,11 +733,11 @@ window.SHOWCASE_DATA = {
    "id": "thu-caleb-muah",
    "section": "thu",
    "name": "Caleb Muah",
-   "agent": "",
-   "slogan": "",
-   "url": "",
+   "agent": "AutoTriage",
+   "slogan": "an Ai that helps you narrow down the problem before you throw money at the car",
+   "url": "https://opal.google/app/1dAgi5XoGmhHLX5d9MZUzQ7oIRMMnrac4",
    "note": "",
-   "status": "pending"
+   "status": "live"
   },
   {
    "id": "thu-namdi-nantambu",
@@ -863,11 +863,11 @@ window.SHOWCASE_DATA = {
    "id": "thu-eduardo-silviano-martinez",
    "section": "thu",
    "name": "Eduardo Silviano-Martinez",
-   "agent": "",
-   "slogan": "",
-   "url": "",
+   "agent": "P.U.L.S.E.",
+   "slogan": "Safety agent that cross-checks your symptoms and current prescriptions to surface safe OTC/Rx options and flag dangerous drug interactions.",
+   "url": "https://pulse-agent-oi5m.onrender.com/",
    "note": "",
-   "status": "pending"
+   "status": "live"
   },
   {
    "id": "thu-jayla-thomas",
