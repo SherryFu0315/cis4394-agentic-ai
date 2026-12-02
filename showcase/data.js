@@ -1,5 +1,5 @@
 window.SHOWCASE_DATA = {
- "generated": "2026-12-02 10:00",
+ "generated": "2026-12-02 10:05",
  "sections": [
   {
    "id": "wed",
@@ -54,7 +54,7 @@ window.SHOWCASE_DATA = {
    "section": "wed",
    "name": "Mozeed Animashaun",
    "agent": "Stadium Scout",
-   "slogan": "Gives a personalized iternary for Soccer fans based on a stadium visit",
+   "slogan": "Scouting Your Next Adventure!",
    "url": "https://stadium-scout.onrender.com/",
    "note": "",
    "status": "live"
@@ -255,7 +255,7 @@ window.SHOWCASE_DATA = {
    "name": "Noah King",
    "agent": "ChurnAgent",
    "slogan": "A churn-risk analyst agent for a retail business.",
-   "url": "https://churn-agent-exgkn7pdwes9ttr8sn8h8d.streamlit.app",
+   "url": "https://churn-agent-exgkn7pdwes9ttr8sn8h8d.streamlit.app/",
    "note": "",
    "status": "live"
   },
@@ -363,9 +363,9 @@ window.SHOWCASE_DATA = {
    "id": "wed-divya-rangavajhula",
    "section": "wed",
    "name": "Divya Rangavajhula",
-   "agent": "Career Planner Agent",
+   "agent": "Career Journey Planner",
    "slogan": "Turn your current experience into a clear roadmap for your future career.",
-   "url": "https://22084189c26a1649f6.gradio.live/",
+   "url": "https://3b328440eabf21755d.gradio.live",
    "note": "",
    "status": "live"
   },
