@@ -1,39 +1,61 @@
 /* Agents of Fall 2026: the sign-up sheet as a floor of booths. Data comes from data.js (built by
-   showcase_build/build_showcase.py). Visited stamps live in this browser only. Crowd counts come
-   from presence.js when a Firebase config is present, otherwise they are hidden. */
+   showcase_build/build_showcase.py). Visited stamps and the reviewer's own name live in this browser
+   only. Crowd counts and peer reviews go through presence.js when a Firebase config is present;
+   without one the page hides both. */
 (function () {
   'use strict';
   var D = window.SHOWCASE_DATA || { sections: [], projects: [], generated: '' };
   var SEC = {}; D.sections.forEach(function (s) { SEC[s.id] = s; });
   var P = D.projects.slice();
-  var LS_KEY = 'cis4394-showcase-visited';
-  var visited = {};
-  try { visited = JSON.parse(localStorage.getItem(LS_KEY) || '{}') || {}; } catch (e) { visited = {}; }
-  function saveVisited() { try { localStorage.setItem(LS_KEY, JSON.stringify(visited)); } catch (e) { /* private window */ } }
+  var RV = window.SHOWCASE_REVIEWS || { open: false, target: 5 };
+  var TARGET = RV.target || 5;
+  var LS = { visited: 'cis4394-showcase-visited', rated: 'cis4394-showcase-rated', me: 'cis4394-showcase-me', rid: 'cis4394-showcase-rid' };
+  function lsGet(k, d) { try { var v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } }
+  function lsSet(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { /* private window */ } }
 
   function $(sel, root) { return (root || document).querySelector(sel); }
   function $$(sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); }
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
   function lastName(n) { var p = String(n).trim().split(/\s+/); return p[p.length - 1].toLowerCase(); }
+  function byLast(a, b) { return lastName(a.name).localeCompare(lastName(b.name)) || a.name.localeCompare(b.name); }
   function byId(id) { for (var i = 0; i < P.length; i++) if (P[i].id === id) return P[i]; return null; }
   function count(id) { return (window.Presence && Presence.on && Presence.counts[id]) || 0; }
   function presenceOn() { return !!(window.Presence && Presence.on); }
   function pillText(secId) { var s = SEC[secId]; if (!s) return secId; var t = (s.label || '').split(' ')[1] || ''; return (s.short || secId) + (t ? ' ' + t : ''); }
+
+  var visited = lsGet(LS.visited, {}) || {};
+  var ratedAll = lsGet(LS.rated, {}) || {};
+  var me = lsGet(LS.me, null); if (!byId(me)) me = null;
+  var rated = (me && ratedAll[me]) || {};
+  var rid = lsGet(LS.rid, null);
+  if (!rid || !/^[A-Za-z0-9]{12,40}$/.test(rid)) {
+    rid = ''; var A = 'ABCDEFGHJKLMNPQRSTUVWXYZabcdefghjkmnpqrstuvwxyz23456789';
+    for (var r = 0; r < 20; r++) rid += A.charAt(Math.floor(Math.random() * A.length));
+    lsSet(LS.rid, rid);
+  }
+  var db = null, rcount = {};
+  function reviewsOn() { return !!(RV.open && db); }
+  function rc(id) { return rcount[id] || 0; }
+  function saveVisited() { lsSet(LS.visited, visited); }
+  function saveRated() { if (me) { ratedAll[me] = rated; lsSet(LS.rated, ratedAll); } }
 
   /* one shuffle per page load, stable while filtering */
   var seed = (Math.random() * 4294967296) >>> 0;
   function rng() { seed = (seed + 0x6D2B79F5) | 0; var t = Math.imul(seed ^ (seed >>> 15), 1 | seed); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }
   var order = P.map(function (_, i) { return i; });
   for (var i = order.length - 1; i > 0; i--) { var j = Math.floor(rng() * (i + 1)); var tmp = order[i]; order[i] = order[j]; order[j] = tmp; }
-  var shuffleRank = {}; order.forEach(function (idx, r) { shuffleRank[P[idx].id] = r; });
+  var shuffleRank = {}; order.forEach(function (idx, rk) { shuffleRank[P[idx].id] = rk; });
 
-  var state = { section: 'all', liveOnly: false, q: '', sort: 'shuffle' };
+  /* default section: Wednesday, or Thursday on a Thursday; #wed, #thu and #all force one */
+  var hash = (location.hash || '').replace('#', '');
+  var state = { section: SEC[hash] ? hash : (hash === 'all' ? 'all' : (new Date().getDay() === 4 && SEC.thu ? 'thu' : (SEC.wed ? 'wed' : 'all'))), liveOnly: false, q: '', sort: 'shuffle' };
   function rank(p) { return p.status === 'live' ? 0 : p.status === 'registered' ? 1 : 2; }
   function cmp(a, b) {
-    if (state.sort === 'name') return lastName(a.name).localeCompare(lastName(b.name)) || a.name.localeCompare(b.name);
+    if (state.sort === 'name') return byLast(a, b);
     if (state.sort === 'agent') return (a.agent || '￿').localeCompare(b.agent || '￿');
     var ra = rank(a), rb = rank(b); if (ra !== rb) return ra - rb;
     if (state.sort === 'crowd') { var ca = count(a.id), cb = count(b.id); if (ca !== cb) return ca - cb; }
+    if (state.sort === 'fewest') { var fa = rc(a.id), fb = rc(b.id); if (fa !== fb) return fa - fb; }
     return shuffleRank[a.id] - shuffleRank[b.id];
   }
   function visible() {
@@ -53,10 +75,16 @@
     var label = c === 0 ? 'Quiet' : (c === 1 ? '1 here' : c + ' here');
     return '<span class="crowd' + (c >= 4 ? ' busy' : '') + '" title="People who opened this agent from this page and still have it open"><span class="dots">' + dots + '</span>' + label + '</span>';
   }
+  function rcHtml(p) {
+    if (!reviewsOn() || p.status !== 'live') return '';
+    var n = rc(p.id);
+    return '<span class="rc' + (n === 0 ? ' zero' : '') + '" title="Reviews saved for this agent so far">' + (n === 0 ? 'needs reviews' : n === 1 ? '1 review' : n + ' reviews') + '</span>';
+  }
+  function metaHtml(p) { return '<span class="meta">' + crowdHtml(p) + rcHtml(p) + '</span>'; }
   function card(p) {
-    var v = !!visited[p.id];
-    var h = '<li class="booth ' + p.status + (v ? ' visited' : '') + '" data-id="' + esc(p.id) + '">';
-    h += '<div class="top"><span class="pill ' + esc(p.section) + '">' + esc(pillText(p.section)) + '</span>' + crowdHtml(p) + '</div>';
+    var v = !!visited[p.id], rv = reviewsOn() && p.status === 'live';
+    var h = '<li class="booth ' + p.status + (v ? ' visited' : '') + (rv && rated[p.id] ? ' rated' : '') + '" data-id="' + esc(p.id) + '">';
+    h += '<div class="top"><span class="pill ' + esc(p.section) + '">' + esc(pillText(p.section)) + '</span>' + metaHtml(p) + '</div>';
     if (p.status === 'pending') {
       h += '<h3><span class="reserved">Booth reserved</span></h3><p class="by">' + esc(p.name) + '</p>';
       h += '<p class="note">Not registered yet. The sign-up sheet link is in the iCollege announcement.</p>';
@@ -69,6 +97,11 @@
     h += '<div class="actions">';
     if (p.status === 'live') {
       h += '<a class="open' + (v ? ' again' : '') + '" href="' + esc(p.url) + '" target="_blank" rel="noopener noreferrer" data-open="' + esc(p.id) + '">' + (v ? 'Open again ↗' : 'Open the agent ↗') + '</a>';
+      if (rv) {
+        if (me === p.id) h += '<span class="dim">Your booth</span>';
+        else if (rated[p.id]) h += '<span class="done">Reviewed</span><button class="mini" type="button" data-rate="' + esc(p.id) + '">Edit</button>';
+        else h += '<button class="rate" type="button" data-rate="' + esc(p.id) + '">Rate this agent</button>';
+      }
       h += '<button class="mini" type="button" data-qr="' + esc(p.id) + '" aria-label="QR code for ' + esc(p.agent) + '">QR</button>';
       h += '<button class="mini" type="button" data-copy="' + esc(p.id) + '">Copy link</button>';
     } else if (p.status === 'registered') {
@@ -91,9 +124,11 @@
     var live = 0, reg = 0, pend = 0;
     P.forEach(function (p) { if (p.status === 'live') live++; else if (p.status === 'registered') reg++; else pend++; });
     $('#scStats').innerHTML = '<b>' + live + '</b> agent' + (live === 1 ? '' : 's') + ' live · <b>' + reg + '</b> registered, link coming · <b>' + pend + '</b> booth' + (pend === 1 ? '' : 's') + ' still open' + (D.generated ? ' · sheet synced ' + esc(fmtWhen(D.generated)) : '');
-    $('#scHelp').textContent = presenceOn()
-      ? 'The count on each booth is how many people have that agent open from this page right now. Pick a quiet one, or press Surprise me and the page picks a quiet booth you have not opened yet. Opened booths get a stamp, kept in this browser only.'
-      : 'Press Surprise me and the page picks a booth you have not opened yet. Opened booths get a stamp, kept in this browser only.';
+    var help = [];
+    if (reviewsOn()) help.push('Review at least ' + TARGET + ' agents: open one, give it a fair task and an unfair one, then press Rate this agent. Scores and comments go to Dr. Fu only. Each booth shows how many reviews it has, so pick the ones that need some.');
+    if (presenceOn()) help.push('The count on each booth is how many people have that agent open from this page right now.');
+    help.push('Press Surprise me and the page picks a ' + (presenceOn() ? 'quiet ' : '') + 'booth you have not ' + (reviewsOn() ? 'reviewed' : 'opened') + ' yet. Opened booths get a stamp, kept in this browser only.');
+    $('#scHelp').textContent = help.join(' ');
   }
   function renderPassport() {
     var live = P.filter(function (p) { return p.status === 'live'; });
@@ -101,6 +136,12 @@
     $('#ppText').innerHTML = 'Your passport: <b>' + seen + '</b> of ' + live.length + ' live agents opened';
     $('#ppBar span').style.width = (live.length ? Math.round(100 * seen / live.length) : 0) + '%';
     $('#ppReset').hidden = seen === 0;
+    var pp2 = $('#pp2');
+    if (!reviewsOn()) { pp2.hidden = true; return; }
+    var n = Object.keys(rated).filter(function (id) { return byId(id); }).length;
+    var who = me ? 'reviewing as <b>' + esc(byId(me).name) + '</b> <button type="button" id="ppWho">change</button>' : '<button type="button" id="ppWho">tell the page who you are</button>';
+    pp2.innerHTML = 'Reviews: <b>' + n + '</b> of ' + TARGET + (n >= TARGET ? ' done, thank you' : '') + ' · ' + who;
+    pp2.hidden = false;
   }
   function renderTabs() {
     var tabs = [{ id: 'all', label: 'All', n: P.length }].concat(D.sections.map(function (s) { return { id: s.id, label: s.label, n: s.total }; }));
@@ -131,17 +172,19 @@
     renderPassport();
     renderCrowdBoard();
   }
-  function updateCrowdInPlace() {
-    if (state.sort === 'crowd') { render(); return; }
+  function updateMetaInPlace() {
+    if (state.sort === 'crowd' || state.sort === 'fewest') { render(); return; }
     $$('.booth').forEach(function (el) {
       var p = byId(el.getAttribute('data-id')); if (!p) return;
-      var old = el.querySelector('.crowd'); var html = crowdHtml(p);
-      if (old) old.outerHTML = html; else if (html) el.querySelector('.top').insertAdjacentHTML('beforeend', html);
+      var old = el.querySelector('.meta'); if (old) old.outerHTML = metaHtml(p);
     });
     renderCrowdBoard();
   }
 
-  function setSection(id) { state.section = id; renderTabs(); render(); }
+  function setSection(id) {
+    state.section = id; renderTabs(); render();
+    try { history.replaceState(null, '', '#' + id); } catch (e) { /* file: URLs */ }
+  }
   function goTo(id, flash) {
     var el = $('.booth[data-id="' + id + '"]');
     if (!el) { state.q = ''; $('#q').value = ''; state.liveOnly = false; $('#liveOnly').checked = false; state.section = 'all'; renderTabs(); render(); el = $('.booth[data-id="' + id + '"]'); }
@@ -153,15 +196,20 @@
     setTimeout(function () { el.classList.remove('pick'); }, 6000);
   }
   function surprise() {
-    var pool = visible().filter(function (p) { return p.status === 'live'; });
-    if (!pool.length) pool = P.filter(function (p) { return p.status === 'live'; });
+    var pool = visible().filter(function (p) { return p.status === 'live' && p.id !== me; });
+    if (!pool.length) pool = P.filter(function (p) { return p.status === 'live' && p.id !== me; });
     if (!pool.length) return;
-    var unv = pool.filter(function (p) { return !visited[p.id]; }); if (unv.length) pool = unv;
-    if (presenceOn()) { var min = Math.min.apply(null, pool.map(function (p) { return count(p.id); })); pool = pool.filter(function (p) { return count(p.id) === min; }); }
+    var fresh = pool.filter(function (p) { return !visited[p.id] && !(reviewsOn() && rated[p.id]); }); if (fresh.length) pool = fresh;
+    if (reviewsOn()) { var mn = Math.min.apply(null, pool.map(function (p) { return rc(p.id); })); pool = pool.filter(function (p) { return rc(p.id) === mn; }); }
+    if (presenceOn()) { var mc = Math.min.apply(null, pool.map(function (p) { return count(p.id); })); pool = pool.filter(function (p) { return count(p.id) === mc; }); }
     goTo(pool[Math.floor(Math.random() * pool.length)].id, true);
   }
 
-  /* QR dialog */
+  /* dialogs */
+  function openDlg(d) { if (typeof d.showModal === 'function') { if (!d.open) d.showModal(); } else d.setAttribute('open', ''); }
+  var toastT = null;
+  function toast(msg) { var t = $('#toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(toastT); toastT = setTimeout(function () { t.classList.remove('show'); }, 2800); }
+
   var qrLibP = null;
   function qrLib() {
     if (!qrLibP) qrLibP = new Promise(function (res, rej) {
@@ -173,13 +221,41 @@
   }
   function showQR(p) {
     var dlg = $('#qr'); $('#qrTitle').textContent = p.agent; $('#qrUrl').textContent = p.url; $('#qrBox').innerHTML = '';
-    if (typeof dlg.showModal === 'function') dlg.showModal(); else dlg.setAttribute('open', '');
+    openDlg(dlg);
     qrLib().then(function () {
       var q = window.qrcode(0, 'M'); q.addData(p.url); q.make();
       $('#qrBox').innerHTML = q.createSvgTag({ cellSize: 4, margin: 2 });
       var svg = $('#qrBox svg');
       if (svg) { var w = svg.getAttribute('width'), h = svg.getAttribute('height'); if (w && h && !svg.getAttribute('viewBox')) svg.setAttribute('viewBox', '0 0 ' + parseInt(w, 10) + ' ' + parseInt(h, 10)); svg.removeAttribute('width'); svg.removeAttribute('height'); }
     }).catch(function () { $('#qrBox').textContent = 'No QR offline. Type the link below instead.'; });
+  }
+
+  var afterWho = null;
+  function openWho(then) {
+    var sel = $('#whoSel');
+    sel.innerHTML = '<option value="">Choose your name</option>' + D.sections.map(function (s) {
+      var list = P.filter(function (p) { return p.section === s.id; }).sort(byLast);
+      return '<optgroup label="' + esc(s.label) + '">' + list.map(function (p) { return '<option value="' + esc(p.id) + '"' + (p.id === me ? ' selected' : '') + '>' + esc(p.name) + '</option>'; }).join('') + '</optgroup>';
+    }).join('');
+    $('#whoErr').hidden = true;
+    afterWho = then || null;
+    openDlg($('#who'));
+  }
+  var rateBooth = null;
+  function showErr(msg) { var e = $('#rateErr'); e.textContent = msg; e.hidden = false; }
+  function openRate(id) {
+    var p = byId(id); if (!p || !reviewsOn()) return;
+    if (!me) { openWho(function () { openRate(id); }); return; }
+    if (me === id) { toast('That is your own booth.'); return; }
+    rateBooth = id;
+    $('#rateTitle').textContent = p.agent; $('#rateBy').textContent = 'by ' + p.name; $('#rateMe').textContent = byId(me).name;
+    var form = $('#rateForm'); form.reset();
+    var prev = rated[id] && typeof rated[id] === 'object' ? rated[id] : null;
+    ['works', 'unfair', 'useful'].forEach(function (k) { if (prev && prev[k]) { var el = form.querySelector('input[name="' + k + '"][value="' + prev[k] + '"]'); if (el) el.checked = true; } });
+    form.improve.value = prev ? prev.improve || '' : ''; form.liked.value = prev ? prev.liked || '' : '';
+    $('#rateErr').hidden = true; $('#rateSave').disabled = false;
+    $('#rateSave').textContent = prev ? 'Update review' : 'Save review';
+    openDlg($('#rate'));
   }
 
   /* events */
@@ -189,8 +265,42 @@
   $('#sort').addEventListener('change', function (e) { state.sort = e.target.value; render(); });
   $('#surprise').addEventListener('click', surprise);
   $('#ppReset').addEventListener('click', function () { visited = {}; saveVisited(); render(); });
+  $('.sc-passport').addEventListener('click', function (e) { if (e.target.closest('#ppWho')) openWho(null); });
   $('#scCrowd').addEventListener('click', function (e) { var b = e.target.closest('button[data-goto]'); if (b) goTo(b.getAttribute('data-goto'), true); });
   $('#qrClose').addEventListener('click', function () { $('#qr').close(); });
+  $('#whoCancel').addEventListener('click', function () { afterWho = null; $('#who').close(); });
+  $('#rateCancel').addEventListener('click', function () { $('#rate').close(); });
+  $('#whoForm').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var v = $('#whoSel').value;
+    if (!byId(v)) { $('#whoErr').hidden = false; return; }
+    me = v; lsSet(LS.me, me); rated = ratedAll[me] || {};
+    $('#who').close(); render();
+    if (afterWho) { var f = afterWho; afterWho = null; f(); }
+  });
+  $('#rateForm').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var form = e.target, v = {}, keys = ['works', 'unfair', 'useful'];
+    for (var k = 0; k < keys.length; k++) { var c = form.querySelector('input[name="' + keys[k] + '"]:checked'); if (!c) { showErr('Pick a number on every line.'); return; } v[keys[k]] = +c.value; }
+    v.improve = form.improve.value.trim(); v.liked = form.liked.value.trim();
+    if (!v.improve) { showErr('Write one thing to improve. One sentence is enough.'); return; }
+    if (v.improve.length > 300 || v.liked.length > 300) { showErr('Keep each comment under 300 characters.'); return; }
+    if (!db || !me || !rateBooth || rateBooth === me) { showErr('Could not save. Reload the page and try again.'); return; }
+    var id = rateBooth, isNew = !rated[id];
+    $('#rateSave').disabled = true;
+    var rec = { works: v.works, unfair: v.unfair, useful: v.useful, improve: v.improve, t: firebase.database.ServerValue.TIMESTAMP };
+    if (v.liked) rec.liked = v.liked;
+    db.ref('reviews/' + id + '/' + me + '/' + rid).set(rec).then(function () {
+      rated[id] = { t: Date.now(), works: v.works, unfair: v.unfair, useful: v.useful, improve: v.improve, liked: v.liked };
+      saveRated();
+      if (isNew) db.ref('reviewcount/' + id).transaction(function (c) { return (c || 0) + 1; }).catch(function () { /* count only */ });
+      $('#rate').close(); toast(isNew ? 'Review saved. Thank you.' : 'Review updated.');
+      render();
+    }).catch(function (err) {
+      $('#rateSave').disabled = false;
+      showErr('Could not save (' + (err && err.message ? err.message : 'no connection') + '). Try again, or tell Dr. Fu.');
+    });
+  });
   $('#booths').addEventListener('click', function (e) {
     var a = e.target.closest('a[data-open]');
     if (a) {
@@ -201,7 +311,8 @@
     }
     var b = e.target.closest('button');
     if (!b) return;
-    if (b.hasAttribute('data-qr')) { showQR(byId(b.getAttribute('data-qr'))); }
+    if (b.hasAttribute('data-rate')) { openRate(b.getAttribute('data-rate')); }
+    else if (b.hasAttribute('data-qr')) { showQR(byId(b.getAttribute('data-qr'))); }
     else if (b.hasAttribute('data-copy')) {
       var p = byId(b.getAttribute('data-copy'));
       var done = function () { b.textContent = 'Copied'; setTimeout(function () { b.textContent = 'Copy link'; }, 1500); };
@@ -212,13 +323,25 @@
   document.addEventListener('keydown', function (e) {
     var tag = (e.target.tagName || '').toLowerCase();
     if (tag === 'input' || tag === 'textarea' || tag === 'select' || e.metaKey || e.ctrlKey || e.altKey) return;
+    if ($('#rate').open || $('#who').open || $('#qr').open) return;
     if (e.key === '/') { e.preventDefault(); $('#q').focus(); }
     else if (e.key === 's' || e.key === 'S') { surprise(); }
   });
   if (window.Presence) {
     Presence.listeners.push(function () {
       var opt = $('#sort option[value="crowd"]'); if (opt) opt.hidden = false;
-      renderStats(); updateCrowdInPlace();
+      renderStats(); updateMetaInPlace();
+    });
+    if (Presence.ready) Presence.ready.then(function (d) {
+      db = d;
+      if (!RV.open) return;
+      var opt = $('#sort option[value="fewest"]'); if (opt) opt.hidden = false;
+      var first = true;
+      db.ref('reviewcount').on('value', function (snap) {
+        rcount = snap.val() || {};
+        renderStats();
+        if (first) { first = false; render(); } else { updateMetaInPlace(); }
+      });
     });
   }
 

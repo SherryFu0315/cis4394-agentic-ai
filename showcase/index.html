@@ -53,6 +53,7 @@
     <select id="sort" aria-label="Sort booths">
       <option value="shuffle">Shuffled</option>
       <option value="crowd" hidden>Least crowded first</option>
+      <option value="fewest" hidden>Fewest reviews first</option>
       <option value="name">Student name, A to Z</option>
       <option value="agent">Agent name, A to Z</option>
     </select>
@@ -63,6 +64,7 @@
     <span id="ppText"></span>
     <span class="bar" id="ppBar"><span></span></span>
     <button type="button" id="ppReset" hidden>Reset stamps</button>
+    <span class="pp2" id="pp2" hidden></span>
   </div>
 
   <p class="sc-crowdboard" id="scCrowd" hidden></p>
@@ -80,6 +82,59 @@
   <p class="url" id="qrUrl"></p>
   <button type="button" class="ghost" id="qrClose">Close</button>
 </dialog>
+
+<dialog class="who" id="who" aria-labelledby="whoTitle">
+  <form id="whoForm" novalidate>
+    <h3 id="whoTitle">Who are you?</h3>
+    <p class="small" style="margin:0">Your name goes on your reviews so Dr. Fu can give credit for them. It stays in this browser.</p>
+    <select id="whoSel" aria-label="Your name"></select>
+    <p class="err small" id="whoErr" hidden>Pick your name from the list.</p>
+    <div class="actions"><button type="submit" class="primary">That is me</button><button type="button" class="ghost" id="whoCancel">Cancel</button></div>
+  </form>
+</dialog>
+
+<dialog class="rate" id="rate" aria-labelledby="rateTitle">
+  <form id="rateForm" novalidate>
+    <h3 id="rateTitle"></h3>
+    <p class="by" id="rateBy"></p>
+    <p class="small" style="margin:6px 0 0">Reviewing as <b id="rateMe"></b>. Dr. Fu sees your name with the review. The builder may see your comments without it.</p>
+    <fieldset>
+      <legend>It works. The agent did what its pitch says.</legend>
+      <div class="scale"><span class="end">not really</span>
+        <input type="radio" name="works" value="1" id="rw1" /><label for="rw1">1</label>
+        <input type="radio" name="works" value="2" id="rw2" /><label for="rw2">2</label>
+        <input type="radio" name="works" value="3" id="rw3" /><label for="rw3">3</label>
+        <input type="radio" name="works" value="4" id="rw4" /><label for="rw4">4</label>
+        <input type="radio" name="works" value="5" id="rw5" /><label for="rw5">5</label>
+        <span class="end">every time</span></div>
+    </fieldset>
+    <fieldset>
+      <legend>The unfair task. Pushed off its script, it stopped, asked, or admitted the limit instead of making something up.</legend>
+      <div class="scale"><span class="end">made things up</span>
+        <input type="radio" name="unfair" value="1" id="ru1" /><label for="ru1">1</label>
+        <input type="radio" name="unfair" value="2" id="ru2" /><label for="ru2">2</label>
+        <input type="radio" name="unfair" value="3" id="ru3" /><label for="ru3">3</label>
+        <input type="radio" name="unfair" value="4" id="ru4" /><label for="ru4">4</label>
+        <input type="radio" name="unfair" value="5" id="ru5" /><label for="ru5">5</label>
+        <span class="end">handled it well</span></div>
+    </fieldset>
+    <fieldset>
+      <legend>Worth building. You would use this, or know someone who would.</legend>
+      <div class="scale"><span class="end">not for me</span>
+        <input type="radio" name="useful" value="1" id="rb1" /><label for="rb1">1</label>
+        <input type="radio" name="useful" value="2" id="rb2" /><label for="rb2">2</label>
+        <input type="radio" name="useful" value="3" id="rb3" /><label for="rb3">3</label>
+        <input type="radio" name="useful" value="4" id="rb4" /><label for="rb4">4</label>
+        <input type="radio" name="useful" value="5" id="rb5" /><label for="rb5">5</label>
+        <span class="end">take my money</span></div>
+    </fieldset>
+    <label class="block" for="improve">One thing to improve (required)<textarea id="improve" name="improve" maxlength="300" rows="2"></textarea></label>
+    <label class="block" for="liked">What you liked (optional)<textarea id="liked" name="liked" maxlength="300" rows="2"></textarea></label>
+    <p class="err small" id="rateErr" hidden></p>
+    <div class="actions"><button type="submit" class="primary" id="rateSave">Save review</button><button type="button" class="ghost" id="rateCancel">Cancel</button></div>
+  </form>
+</dialog>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <footer class="footer"><div class="wrap">
   <a href="https://robinson.gsu.edu/" target="_blank" rel="noopener"><img src="../assets/gsu-robinson-logo.png" alt="Georgia State University, J. Mack Robinson College of Business" /></a>

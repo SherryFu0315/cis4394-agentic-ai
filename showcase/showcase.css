@@ -54,3 +54,33 @@ dialog.qr .box svg{width:240px;height:240px}
 dialog.qr button{margin-top:16px}
 .sc-foot{font-size:var(--fs-s);color:var(--muted);max-width:820px;margin:34px 0 0}
 @media (max-width:640px){.booth{padding:16px 16px 14px}.booth.visited .top{padding-right:0}.booth .stamp{top:auto;bottom:14px;right:14px}}
+/* peer reviews */
+.booth .top .meta{display:inline-flex;align-items:center;gap:12px;flex-wrap:wrap;justify-content:flex-end}
+.booth .rc{color:var(--muted);font-weight:600;white-space:nowrap}
+.booth .rc.zero{color:var(--red)}
+.booth .actions button.rate{border:1px solid var(--red);background:var(--panel);color:var(--red);border-radius:9px;padding:8px 13px;font:inherit;font-size:var(--fs-s);font-weight:700;cursor:pointer}
+.booth .actions button.rate:hover{background:var(--red-soft)}
+.booth .actions .done{font-size:var(--fs-s);color:var(--blue);font-weight:700}
+.sc-passport .pp2{flex:1 1 100%;display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;border-top:1px solid var(--line);padding-top:10px}
+dialog.who,dialog.rate{border:1px solid var(--line);border-radius:16px;padding:26px 28px;background:var(--panel);color:var(--ink);width:min(560px,calc(100vw - 32px));box-sizing:border-box;max-height:min(92vh,100% - 24px);overflow:auto}
+dialog.who::backdrop,dialog.rate::backdrop{background:rgba(22,24,29,.45)}
+dialog.who h3,dialog.rate h3{margin:0 0 4px;font-size:var(--fs-l)}
+dialog.rate .by{margin:0;font-size:var(--fs-s);color:var(--muted)}
+dialog.rate fieldset{border:0;padding:0;margin:18px 0 0;min-width:0}
+dialog.rate legend{padding:0;margin:0 0 8px;font-size:var(--fs-s);font-weight:600;color:var(--ink);line-height:1.4}
+dialog.rate .scale{position:relative;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+dialog.rate .scale .end{font-size:var(--fs-xs);color:var(--muted);min-width:0;margin:0 4px}
+dialog.rate .scale input{position:absolute;opacity:0;width:0;height:0;margin:0}
+dialog.rate .scale label{display:inline-flex;align-items:center;justify-content:center;width:40px;height:36px;border:1px solid var(--line2);border-radius:9px;cursor:pointer;font-weight:600;font-size:var(--fs-s);background:var(--paper)}
+dialog.rate .scale label:hover{border-color:var(--blue)}
+dialog.rate .scale input:checked+label{background:var(--blue);color:#fff;border-color:var(--blue)}
+dialog.rate .scale input:focus-visible+label{outline:2px solid var(--blue);outline-offset:2px}
+dialog.rate label.block{display:block;margin-top:16px;font-size:var(--fs-s);font-weight:600}
+dialog.rate textarea{display:block;width:100%;box-sizing:border-box;margin-top:6px;border:1px solid var(--line2);border-radius:9px;padding:9px 12px;font:inherit;font-size:var(--fs-s);font-weight:400;min-height:60px;resize:vertical;background:var(--paper)}
+dialog.who select{display:block;width:100%;margin-top:12px;font:inherit;font-size:var(--fs-s);padding:9px 12px;border:1px solid var(--line2);border-radius:9px;background:var(--paper)}
+dialog .err{color:var(--red);margin:12px 0 0}
+dialog.who .actions,dialog.rate .actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 18px;border-radius:999px;font-size:var(--fs-s);z-index:60;opacity:0;pointer-events:none;transition:opacity .2s}
+.toast.show{opacity:1}
+@media (max-width:640px){dialog.who,dialog.rate{padding:20px 18px}dialog.rate .scale label{width:36px;height:34px}}
+@media (max-width:640px){dialog.rate .scale .end{flex:1 1 45%;margin:2px 0 0}dialog.rate .scale .end:last-child{text-align:right}}
