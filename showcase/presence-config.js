@@ -8,5 +8,5 @@ window.SHOWCASE_PRESENCE = {
 };
 
 // Peer reviews. open: false hides the Rate buttons even when Firebase is configured.
-// target: how many reviews each student is asked to complete.
-window.SHOWCASE_REVIEWS = { open: true, target: 5 };
+// target: 'all' means every live agent in the student's own section; a number means at least that many.
+window.SHOWCASE_REVIEWS = { open: true, target: 'all' };

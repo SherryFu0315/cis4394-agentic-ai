@@ -7,8 +7,8 @@
   var D = window.SHOWCASE_DATA || { sections: [], projects: [], generated: '' };
   var SEC = {}; D.sections.forEach(function (s) { SEC[s.id] = s; });
   var P = D.projects.slice();
-  var RV = window.SHOWCASE_REVIEWS || { open: false, target: 5 };
-  var TARGET = RV.target || 5;
+  var RV = window.SHOWCASE_REVIEWS || { open: false, target: 'all' };
+  var ALL = !RV.target || RV.target === 'all';
   var LS = { visited: 'cis4394-showcase-visited', rated: 'cis4394-showcase-rated', me: 'cis4394-showcase-me', rid: 'cis4394-showcase-rid' };
   function lsGet(k, d) { try { var v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } }
   function lsSet(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { /* private window */ } }
@@ -36,6 +36,13 @@
   var db = null, rcount = {};
   function reviewsOn() { return !!(RV.open && db); }
   function rc(id) { return rcount[id] || 0; }
+  function mySection() { var p = byId(me); return p ? p.section : null; }
+  /* the booths this reviewer is expected to cover: every live agent in their own section except their own */
+  function targetList() {
+    var sec = mySection();
+    return P.filter(function (p) { return p.status === 'live' && p.id !== me && (!sec || p.section === sec); });
+  }
+  function targetCount() { return ALL ? targetList().length : RV.target; }
   function saveVisited() { lsSet(LS.visited, visited); }
   function saveRated() { if (me) { ratedAll[me] = rated; lsSet(LS.rated, ratedAll); } }
 
@@ -125,7 +132,7 @@
     P.forEach(function (p) { if (p.status === 'live') live++; else if (p.status === 'registered') reg++; else pend++; });
     $('#scStats').innerHTML = '<b>' + live + '</b> agent' + (live === 1 ? '' : 's') + ' live · <b>' + reg + '</b> registered, link coming · <b>' + pend + '</b> booth' + (pend === 1 ? '' : 's') + ' still open' + (D.generated ? ' · sheet synced ' + esc(fmtWhen(D.generated)) : '');
     var help = [];
-    if (reviewsOn()) help.push('Review at least ' + TARGET + ' agents: open one, give it a fair task and an unfair one, then press Rate this agent. Scores and comments go to Dr. Fu only. Each booth shows how many reviews it has, so pick the ones that need some.');
+    if (reviewsOn()) help.push((ALL ? 'Review every live agent in your section' : 'Review at least ' + RV.target + ' agents') + ': open one, give it a fair task and an unfair one, then press Rate this agent. Scores and comments go to Dr. Fu only. Each booth shows how many reviews it has, so start with the ones that need some.');
     if (presenceOn()) help.push('The count on each booth is how many people have that agent open from this page right now.');
     help.push('Press Surprise me and the page picks a ' + (presenceOn() ? 'quiet ' : '') + 'booth you have not ' + (reviewsOn() ? 'reviewed' : 'opened') + ' yet. Opened booths get a stamp, kept in this browser only.');
     $('#scHelp').textContent = help.join(' ');
@@ -138,9 +145,14 @@
     $('#ppReset').hidden = seen === 0;
     var pp2 = $('#pp2');
     if (!reviewsOn()) { pp2.hidden = true; return; }
-    var n = Object.keys(rated).filter(function (id) { return byId(id); }).length;
     var who = me ? 'reviewing as <b>' + esc(byId(me).name) + '</b> <button type="button" id="ppWho">change</button>' : '<button type="button" id="ppWho">tell the page who you are</button>';
-    pp2.innerHTML = 'Reviews: <b>' + n + '</b> of ' + TARGET + (n >= TARGET ? ' done, thank you' : '') + ' · ' + who;
+    var tl = targetList(), T = targetCount();
+    var done = tl.filter(function (p) { return rated[p.id]; }).length;
+    var extra = Object.keys(rated).filter(function (id) { return byId(id) && !tl.some(function (p) { return p.id === id; }); }).length;
+    var text = me
+      ? 'Reviews: <b>' + done + '</b> of ' + T + (ALL ? ' live agents in your section' : '') + (T > 0 && done >= T ? ', all done, thank you' : '') + (extra ? ' (and ' + extra + ' in the other section)' : '')
+      : 'Reviews: <b>0</b>';
+    pp2.innerHTML = text + ' · ' + who;
     pp2.hidden = false;
   }
   function renderTabs() {
@@ -199,6 +211,7 @@
     var pool = visible().filter(function (p) { return p.status === 'live' && p.id !== me; });
     if (!pool.length) pool = P.filter(function (p) { return p.status === 'live' && p.id !== me; });
     if (!pool.length) return;
+    if (reviewsOn() && ALL && mySection()) { var own = pool.filter(function (p) { return p.section === mySection() && !rated[p.id]; }); if (own.length) pool = own; }
     var fresh = pool.filter(function (p) { return !visited[p.id] && !(reviewsOn() && rated[p.id]); }); if (fresh.length) pool = fresh;
     if (reviewsOn()) { var mn = Math.min.apply(null, pool.map(function (p) { return rc(p.id); })); pool = pool.filter(function (p) { return rc(p.id) === mn; }); }
     if (presenceOn()) { var mc = Math.min.apply(null, pool.map(function (p) { return count(p.id); })); pool = pool.filter(function (p) { return count(p.id) === mc; }); }
@@ -275,7 +288,9 @@
     var v = $('#whoSel').value;
     if (!byId(v)) { $('#whoErr').hidden = false; return; }
     me = v; lsSet(LS.me, me); rated = ratedAll[me] || {};
-    $('#who').close(); render();
+    $('#who').close();
+    var sec = mySection();
+    if (sec && state.section !== sec) setSection(sec); else render();
     if (afterWho) { var f = afterWho; afterWho = null; f(); }
   });
   $('#rateForm').addEventListener('submit', function (e) {
