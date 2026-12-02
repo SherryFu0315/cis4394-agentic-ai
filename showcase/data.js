@@ -1,12 +1,12 @@
 window.SHOWCASE_DATA = {
- "generated": "2026-12-02 09:36",
+ "generated": "2026-12-02 09:50",
  "sections": [
   {
    "id": "wed",
    "label": "Wednesday 9:30",
    "short": "Wed",
    "total": 44,
-   "live": 36,
+   "live": 41,
    "registered": 0
   },
   {
@@ -113,11 +113,11 @@ window.SHOWCASE_DATA = {
    "id": "wed-roselyn-casa",
    "section": "wed",
    "name": "Roselyn Casa",
-   "agent": "",
-   "slogan": "",
-   "url": "",
+   "agent": "Journey AI",
+   "slogan": "Turning unexpected flight disruptions into smarter, less stressful travel decisions.",
+   "url": "https://800edf68cb7d32a329.gradio.live/",
    "note": "",
-   "status": "pending"
+   "status": "live"
   },
   {
    "id": "wed-mykai-chambers-wilson",
@@ -163,11 +163,11 @@ window.SHOWCASE_DATA = {
    "id": "wed-tiffany-dinh",
    "section": "wed",
    "name": "Tiffany Dinh",
-   "agent": "",
+   "agent": "Echo",
    "slogan": "",
-   "url": "",
+   "url": "https://4cd43e76501c11e049.gradio.live/",
    "note": "",
-   "status": "pending"
+   "status": "live"
   },
   {
    "id": "wed-ehiremen-ehikhamenor",
@@ -274,10 +274,10 @@ window.SHOWCASE_DATA = {
    "section": "wed",
    "name": "Katherine Marroquin",
    "agent": "",
-   "slogan": "",
-   "url": "",
+   "slogan": "A spanish school scout that help planing your study abroad in latin america experience",
+   "url": "http://www.juni.lol/",
    "note": "",
-   "status": "pending"
+   "status": "live"
   },
   {
    "id": "wed-daniella-mcgonigle",
@@ -325,7 +325,7 @@ window.SHOWCASE_DATA = {
    "name": "David Nguyen",
    "agent": "Sales Analysis Agent",
    "slogan": "Upload. Ask. Accelerate.",
-   "url": "https://c901ca37b479bd18d5.gradio.live/",
+   "url": "https://880f87b7c6e2aea245.gradio.live/",
    "note": "",
    "status": "live"
   },
@@ -353,21 +353,21 @@ window.SHOWCASE_DATA = {
    "id": "wed-jt-rainey",
    "section": "wed",
    "name": "JT Rainey",
-   "agent": "",
-   "slogan": "",
-   "url": "",
+   "agent": "AI Sales Research Outreach Agent",
+   "slogan": "Turn company research into personalized, AI-powered sales outreach.",
+   "url": "https://98987be161d46b523d.gradio.live/",
    "note": "",
-   "status": "pending"
+   "status": "live"
   },
   {
    "id": "wed-divya-rangavajhula",
    "section": "wed",
    "name": "Divya Rangavajhula",
-   "agent": "",
-   "slogan": "",
-   "url": "",
+   "agent": "Career Planner Agent",
+   "slogan": "Turn your current experience into a clear roadmap for your future career.",
+   "url": "https://22084189c26a1649f6.gradio.live/",
    "note": "",
-   "status": "pending"
+   "status": "live"
   },
   {
    "id": "wed-kimberly-sanchez-lozada",
