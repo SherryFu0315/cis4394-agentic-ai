@@ -4,7 +4,7 @@
    Presence.ready resolves with the database handle so showcase.js can store peer reviews too. */
 (function () {
   var resolveReady;
-  var api = window.Presence = { on: false, counts: {}, offset: 0, listeners: [], enter: function () {}, leave: function () {}, db: null, ready: new Promise(function (r) { resolveReady = r; }) };
+  var api = window.Presence = { on: false, counts: {}, offset: 0, listeners: [], enter: function () {}, leave: function () {}, db: null, sid: null, ready: new Promise(function (r) { resolveReady = r; }) };
   var cfg = window.SHOWCASE_PRESENCE;
   if (!cfg || !cfg.databaseURL) return;
   var V = '10.14.1';
@@ -31,6 +31,7 @@
       sid = (window.crypto && crypto.randomUUID) ? crypto.randomUUID() : String(Date.now()) + '-' + String(Math.random()).slice(2, 10);
       sessionStorage.setItem('showcase-sid', sid);
     }
+    api.sid = sid;
     var me = db.ref('presence/' + sid), booth = null, beat = null;
     function write() { if (booth) me.set({ booth: booth, t: firebase.database.ServerValue.TIMESTAMP }); }
     api.enter = function (id) {

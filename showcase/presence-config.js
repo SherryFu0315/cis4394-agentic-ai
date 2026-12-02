@@ -10,3 +10,8 @@ window.SHOWCASE_PRESENCE = {
 // Peer reviews. open: false hides the Rate buttons even when Firebase is configured.
 // target: 'all' means every live agent in the student's own section; a number means at least that many.
 window.SHOWCASE_REVIEWS = { open: true, target: 'all' };
+
+// Interest log. true writes one record per booth open, rate press, QR, copy link, Surprise me and
+// mouse dwell (1.5 s or more on a card) to /clicks/<tab id>/, in order, with the reviewer's own booth id
+// when they have picked their name. Nothing is read back by the page. false switches it off.
+window.SHOWCASE_TRACK = true;

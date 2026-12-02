@@ -34,6 +34,20 @@
     lsSet(LS.rid, rid);
   }
   var db = null, rcount = {};
+
+  /* Interest log (SHOWCASE_TRACK): which booths get opened, rated, QR'd, copied, picked by Surprise me and
+     hovered, in order, per browser tab. Written to /clicks/<tab id>/<push id>; the page never reads it. */
+  var TRACK = window.SHOWCASE_TRACK === true, logN = 0;
+  function logEv(action, id, extra) {
+    if (!TRACK || !db || !window.Presence || !Presence.sid) return;
+    var e = { action: action, booth: id || '-', t: firebase.database.ServerValue.TIMESTAMP, n: ++logN, tab: state.section, sort: state.sort };
+    if (me) e.me = me;
+    var p = id ? byId(id) : null; if (p) e.sec = p.section;
+    var el = id ? $('.booth[data-id="' + id + '"]') : null;
+    if (el && el.parentNode) e.pos = Array.prototype.indexOf.call(el.parentNode.children, el);
+    if (extra) for (var k in extra) if (extra[k] != null) e[k] = extra[k];
+    try { db.ref('clicks/' + Presence.sid).push().set(e).catch(function () {}); } catch (x) { /* rules not published yet */ }
+  }
   function reviewsOn() { return !!(RV.open && db); }
   function rc(id) { return rcount[id] || 0; }
   function mySection() { var p = byId(me); return p ? p.section : null; }
@@ -195,6 +209,7 @@
 
   function setSection(id) {
     state.section = id; renderTabs(); render();
+    logEv('tab', null);
     try { history.replaceState(null, '', '#' + id); } catch (e) { /* file: URLs */ }
   }
   function goTo(id, flash) {
@@ -215,7 +230,9 @@
     var fresh = pool.filter(function (p) { return !visited[p.id] && !(reviewsOn() && rated[p.id]); }); if (fresh.length) pool = fresh;
     if (reviewsOn()) { var mn = Math.min.apply(null, pool.map(function (p) { return rc(p.id); })); pool = pool.filter(function (p) { return rc(p.id) === mn; }); }
     if (presenceOn()) { var mc = Math.min.apply(null, pool.map(function (p) { return count(p.id); })); pool = pool.filter(function (p) { return count(p.id) === mc; }); }
-    goTo(pool[Math.floor(Math.random() * pool.length)].id, true);
+    var pickId = pool[Math.floor(Math.random() * pool.length)].id;
+    logEv('surprise', pickId);
+    goTo(pickId, true);
   }
 
   /* dialogs */
@@ -320,6 +337,7 @@
     $('#who').close();
     if (old && old !== me && ratedAll[old] && Object.keys(ratedAll[old]).length) moveReviews(old, me);
     var sec = mySection();
+    logEv('who', me);
     if (sec && state.section !== sec) setSection(sec); else render();
     if (afterWho) { var f = afterWho; afterWho = null; f(); }
   });
@@ -350,21 +368,34 @@
     var a = e.target.closest('a[data-open]');
     if (a) {
       var id = a.getAttribute('data-open'); visited[id] = Date.now(); saveVisited();
+      logEv('open', id);
       if (window.Presence) Presence.enter(id);
       var el = a.closest('.booth'); if (el) el.outerHTML = card(byId(id));
       renderPassport(); return;
     }
     var b = e.target.closest('button');
     if (!b) return;
-    if (b.hasAttribute('data-rate')) { openRate(b.getAttribute('data-rate')); }
-    else if (b.hasAttribute('data-qr')) { showQR(byId(b.getAttribute('data-qr'))); }
+    if (b.hasAttribute('data-rate')) { logEv('rate', b.getAttribute('data-rate')); openRate(b.getAttribute('data-rate')); }
+    else if (b.hasAttribute('data-qr')) { logEv('qr', b.getAttribute('data-qr')); showQR(byId(b.getAttribute('data-qr'))); }
     else if (b.hasAttribute('data-copy')) {
-      var p = byId(b.getAttribute('data-copy'));
+      var p = byId(b.getAttribute('data-copy')); logEv('copy', p.id);
       var done = function () { b.textContent = 'Copied'; setTimeout(function () { b.textContent = 'Copy link'; }, 1500); };
       if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(p.url).then(done, done); else { window.prompt('Copy this link', p.url); }
     }
     else if (b.hasAttribute('data-unvisit')) { delete visited[b.getAttribute('data-unvisit')]; saveVisited(); render(); }
   });
+  /* mouse dwell on a card (1.5 s or more); touch screens have no hover and log nothing here */
+  if (window.matchMedia && matchMedia('(hover: hover)').matches) {
+    var hovId = null, hovT = 0;
+    function hovEnd() { if (hovId) { var ms = Date.now() - hovT; if (ms >= 1500) logEv('hover', hovId, { ms: ms }); } hovId = null; }
+    $('#booths').addEventListener('mouseover', function (e) {
+      var el = e.target.closest('.booth'); var id = el ? el.getAttribute('data-id') : null;
+      if (id === hovId) return;
+      hovEnd(); if (id) { hovId = id; hovT = Date.now(); }
+    });
+    $('#booths').addEventListener('mouseleave', hovEnd);
+    document.addEventListener('visibilitychange', function () { if (document.hidden) hovEnd(); });
+  }
   document.addEventListener('keydown', function (e) {
     var tag = (e.target.tagName || '').toLowerCase();
     if (tag === 'input' || tag === 'textarea' || tag === 'select' || e.metaKey || e.ctrlKey || e.altKey) return;
@@ -379,6 +410,7 @@
     });
     if (Presence.ready) Presence.ready.then(function (d) {
       db = d;
+      logEv('enter', null, { ua: /Mobi|Android|iPhone|iPad/.test(navigator.userAgent) ? 'mobile' : 'desktop' });
       if (!RV.open) return;
       var opt = $('#sort option[value="fewest"]'); if (opt) opt.hidden = false;
       var first = true;
