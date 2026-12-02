@@ -1,5 +1,5 @@
 window.SHOWCASE_DATA = {
- "generated": "2026-12-02 11:33",
+ "generated": "2026-12-02 11:47",
  "sections": [
   {
    "id": "wed",
@@ -145,7 +145,7 @@ window.SHOWCASE_DATA = {
    "name": "Innaamin Chowdhury",
    "agent": "Free Sabeel Lillah",
    "slogan": "A Qur'an teacher's assistant in evaluating students and saving data",
-   "url": "https://0cbcbcc4b2dd7c8f1b.gradio.live/",
+   "url": "https://compact-testimony-catherine-pipes.trycloudflare.com/",
    "note": "",
    "status": "live"
   },
