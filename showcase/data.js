@@ -1,13 +1,13 @@
 window.SHOWCASE_DATA = {
- "generated": "2026-12-02 06:57",
+ "generated": "2026-12-02 09:36",
  "sections": [
   {
    "id": "wed",
    "label": "Wednesday 9:30",
    "short": "Wed",
    "total": 44,
-   "live": 29,
-   "registered": 2
+   "live": 36,
+   "registered": 0
   },
   {
    "id": "thu",
@@ -33,11 +33,11 @@ window.SHOWCASE_DATA = {
    "id": "wed-tarana-ahmed",
    "section": "wed",
    "name": "Tarana Ahmed",
-   "agent": "",
-   "slogan": "",
-   "url": "",
+   "agent": "Readwell",
+   "slogan": "An AI-powered literacy companion designed to help children strengthen their literacy.",
+   "url": "https://ai.studio/apps/7d928387-1da6-43cf-96c4-7a12394ab59d",
    "note": "",
-   "status": "pending"
+   "status": "live"
   },
   {
    "id": "wed-ismahaan-ali",
@@ -73,11 +73,11 @@ window.SHOWCASE_DATA = {
    "id": "wed-emily-baca",
    "section": "wed",
    "name": "Emily Baca",
-   "agent": "",
-   "slogan": "",
-   "url": "",
+   "agent": "Bookkeeping Agent",
+   "slogan": "Reads your invoice emails, sorts the expenses and lines them up for your tax ledger",
+   "url": "https://huggingface.co/spaces/emilykbaca/bookkeping_agent",
    "note": "",
-   "status": "pending"
+   "status": "live"
   },
   {
    "id": "wed-almedin-bosnjak",
@@ -122,12 +122,12 @@ window.SHOWCASE_DATA = {
   {
    "id": "wed-mykai-chambers-wilson",
    "section": "wed",
-   "name": "Mykai Chambers-Wilson",
-   "agent": "",
-   "slogan": "",
-   "url": "",
+   "name": "Mykai Chambers",
+   "agent": "Course Navigate",
+   "slogan": "Your course, one answer away.",
+   "url": "https://mickeyrose-coursenavigationagent.hf.space/",
    "note": "",
-   "status": "pending"
+   "status": "live"
   },
   {
    "id": "wed-justin-chen",
@@ -135,9 +135,9 @@ window.SHOWCASE_DATA = {
    "name": "Justin Chen",
    "agent": "Global Foodie",
    "slogan": "A new way to help you explore new food options when traveling abroad",
-   "url": "",
+   "url": "https://justinchen3089.github.io/global-foodie/",
    "note": "",
-   "status": "registered"
+   "status": "live"
   },
   {
    "id": "wed-innaamin-chowdhury",
@@ -145,9 +145,9 @@ window.SHOWCASE_DATA = {
    "name": "Innaamin Chowdhury",
    "agent": "Free Sabeel Lillah",
    "slogan": "A Qur'an teacher's assistant in evaluating students and saving data",
-   "url": "",
+   "url": "https://0cbcbcc4b2dd7c8f1b.gradio.live/",
    "note": "",
-   "status": "registered"
+   "status": "live"
   },
   {
    "id": "wed-lucky-dang",
@@ -183,11 +183,11 @@ window.SHOWCASE_DATA = {
    "id": "wed-hyesha-gray",
    "section": "wed",
    "name": "Hyesha Gray",
-   "agent": "",
-   "slogan": "",
-   "url": "",
+   "agent": "Curata AI",
+   "slogan": "Your personal shopping assistant that searches and compares catalog items by store, brand, and budget.",
+   "url": "https://bdc3e3c6317ae9bbcb.gradio.live/?__theme=light",
    "note": "",
-   "status": "pending"
+   "status": "live"
   },
   {
    "id": "wed-sarah-howington",
@@ -253,11 +253,11 @@ window.SHOWCASE_DATA = {
    "id": "wed-noah-king",
    "section": "wed",
    "name": "Noah King",
-   "agent": "",
-   "slogan": "",
-   "url": "",
+   "agent": "ChurnAgent",
+   "slogan": "A churn-risk analyst agent for a retail business.",
+   "url": "https://churn-agent-exgkn7pdwes9ttr8sn8h8d.streamlit.app",
    "note": "",
-   "status": "pending"
+   "status": "live"
   },
   {
    "id": "wed-gabriel-kuegah",
@@ -305,7 +305,7 @@ window.SHOWCASE_DATA = {
    "name": "Anaya Moore",
    "agent": "TorqueIntel",
    "slogan": "Your go to for car reliability and what to look out for",
-   "url": "https://huggingface.co/spaces/amoore386/TorqueIntel",
+   "url": "https://amoore386-torqueintel.static.hf.space/index.html",
    "note": "",
    "status": "live"
   },
