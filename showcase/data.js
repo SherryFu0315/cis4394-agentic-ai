@@ -1,5 +1,5 @@
 window.SHOWCASE_DATA = {
- "generated": "2026-12-02 10:05",
+ "generated": "2026-12-02 11:06",
  "sections": [
   {
    "id": "wed",
@@ -104,8 +104,8 @@ window.SHOWCASE_DATA = {
    "section": "wed",
    "name": "Nayab Butt",
    "agent": "TripSquad",
-   "slogan": "TripSquad — Less planning, more exploring! Your AI-powered travel companion that creates personalized, budget-friendly itineraries tailored to your interests, needs, and next adventure.",
-   "url": "https://tripsquad-letsgogo.ai.studio",
+   "slogan": "Less Planning, More Exploring!",
+   "url": "https://tripsquad-letsgogo.ai.studio/",
    "note": "",
    "status": "live"
   },
@@ -164,8 +164,8 @@ window.SHOWCASE_DATA = {
    "section": "wed",
    "name": "Tiffany Dinh",
    "agent": "Echo",
-   "slogan": "",
-   "url": "https://4cd43e76501c11e049.gradio.live/",
+   "slogan": "Every review, Heard!",
+   "url": "https://huggingface.co/spaces/Tiff26/echo",
    "note": "",
    "status": "live"
   },
@@ -353,8 +353,8 @@ window.SHOWCASE_DATA = {
    "id": "wed-jt-rainey",
    "section": "wed",
    "name": "JT Rainey",
-   "agent": "AI Sales Research Outreach Agent",
-   "slogan": "Turn company research into personalized, AI-powered sales outreach.",
+   "agent": "Pipeline Prep",
+   "slogan": "Turn verified company research into personalized sales outreach.",
    "url": "https://98987be161d46b523d.gradio.live/",
    "note": "",
    "status": "live"
@@ -365,7 +365,7 @@ window.SHOWCASE_DATA = {
    "name": "Divya Rangavajhula",
    "agent": "Career Journey Planner",
    "slogan": "Turn your current experience into a clear roadmap for your future career.",
-   "url": "https://3b328440eabf21755d.gradio.live",
+   "url": "https://3b328440eabf21755d.gradio.live/",
    "note": "",
    "status": "live"
   },
@@ -425,7 +425,7 @@ window.SHOWCASE_DATA = {
    "name": "Jacky Tran",
    "agent": "TripShift",
    "slogan": "Plans change. Your adventure doesn't have to.",
-   "url": "https://jtran1591-tripshift.hf.space/",
+   "url": "https://7a9180759d12371037.gradio.live/",
    "note": "",
    "status": "live"
   },
