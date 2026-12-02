@@ -1,5 +1,5 @@
 window.SHOWCASE_DATA = {
- "generated": "2026-12-02 11:06",
+ "generated": "2026-12-02 11:33",
  "sections": [
   {
    "id": "wed",
@@ -425,7 +425,7 @@ window.SHOWCASE_DATA = {
    "name": "Jacky Tran",
    "agent": "TripShift",
    "slogan": "Plans change. Your adventure doesn't have to.",
-   "url": "https://7a9180759d12371037.gradio.live/",
+   "url": "https://jtran1591-tripshift.hf.space/",
    "note": "",
    "status": "live"
   },
