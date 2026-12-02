@@ -1,13 +1,13 @@
 window.SHOWCASE_DATA = {
- "generated": "2026-12-01 22:45",
+ "generated": "2026-12-02 06:57",
  "sections": [
   {
    "id": "wed",
    "label": "Wednesday 9:30",
    "short": "Wed",
    "total": 44,
-   "live": 16,
-   "registered": 5
+   "live": 29,
+   "registered": 2
   },
   {
    "id": "thu",
@@ -45,19 +45,19 @@ window.SHOWCASE_DATA = {
    "name": "Ismahaan Ali",
    "agent": "ClinicGuard",
    "slogan": "Turn missed appointments into kept ones with one smart reminder",
-   "url": "",
+   "url": "https://ismahaanali.github.io/clinicguard/",
    "note": "",
-   "status": "registered"
+   "status": "live"
   },
   {
    "id": "wed-mozeed-animashaun",
    "section": "wed",
    "name": "Mozeed Animashaun",
-   "agent": "",
-   "slogan": "",
-   "url": "",
+   "agent": "Stadium Scout",
+   "slogan": "Gives a personalized iternary for Soccer fans based on a stadium visit",
+   "url": "https://stadium-scout.onrender.com/",
    "note": "",
-   "status": "pending"
+   "status": "live"
   },
   {
    "id": "wed-henok-asrat",
@@ -93,11 +93,11 @@ window.SHOWCASE_DATA = {
    "id": "wed-joshua-brooks",
    "section": "wed",
    "name": "Joshua Brooks",
-   "agent": "",
-   "slogan": "",
-   "url": "",
+   "agent": "The Pregnant Pause",
+   "slogan": "If we help MOMs we can help the FUTURE",
+   "url": "https://pregnantsupport-weblink-n7opybw7gww2x8tynw9yio.streamlit.app/",
    "note": "",
-   "status": "pending"
+   "status": "live"
   },
   {
    "id": "wed-nayab-butt",
@@ -143,21 +143,21 @@ window.SHOWCASE_DATA = {
    "id": "wed-innaamin-chowdhury",
    "section": "wed",
    "name": "Innaamin Chowdhury",
-   "agent": "",
-   "slogan": "",
+   "agent": "Free Sabeel Lillah",
+   "slogan": "A Qur'an teacher's assistant in evaluating students and saving data",
    "url": "",
    "note": "",
-   "status": "pending"
+   "status": "registered"
   },
   {
    "id": "wed-lucky-dang",
    "section": "wed",
    "name": "Lucky Dang",
-   "agent": "",
-   "slogan": "",
-   "url": "",
+   "agent": "Anomaly",
+   "slogan": "Plans personalized, multi-stop real-world experiences. Expect the unexepected",
+   "url": "https://anomaly-experience-engine.luckydang1478.chatgpt.site/",
    "note": "",
-   "status": "pending"
+   "status": "live"
   },
   {
    "id": "wed-tiffany-dinh",
@@ -213,21 +213,21 @@ window.SHOWCASE_DATA = {
    "id": "wed-raghav-jha",
    "section": "wed",
    "name": "Raghav Jha",
-   "agent": "",
-   "slogan": "",
-   "url": "",
+   "agent": "Fieldhand",
+   "slogan": "Fieldhand answers customer texts for a pest control business, quoting and booking jobs once the owner approves.",
+   "url": "https://fieldhand-rj.streamlit.app/",
    "note": "",
-   "status": "pending"
+   "status": "live"
   },
   {
    "id": "wed-kavin-kannan",
    "section": "wed",
    "name": "Kavin Kannan",
    "agent": "SkyRebook",
-   "slogan": "",
-   "url": "",
+   "slogan": "Your flight's cancelled. Your plan isn't.",
+   "url": "https://skyrebook.ai.studio/",
    "note": "",
-   "status": "registered"
+   "status": "live"
   },
   {
    "id": "wed-sinan-karim",
@@ -243,11 +243,11 @@ window.SHOWCASE_DATA = {
    "id": "wed-shayan-khan",
    "section": "wed",
    "name": "Shayan Khan",
-   "agent": "",
-   "slogan": "",
-   "url": "",
+   "agent": "NDA Clause Review",
+   "slogan": "Every clause found, every quote verified",
+   "url": "https://nda-clause-review-agent.onrender.com/",
    "note": "",
-   "status": "pending"
+   "status": "live"
   },
   {
    "id": "wed-noah-king",
@@ -303,21 +303,21 @@ window.SHOWCASE_DATA = {
    "id": "wed-anaya-moore",
    "section": "wed",
    "name": "Anaya Moore",
-   "agent": "",
-   "slogan": "",
-   "url": "",
+   "agent": "TorqueIntel",
+   "slogan": "Your go to for car reliability and what to look out for",
+   "url": "https://huggingface.co/spaces/amoore386/TorqueIntel",
    "note": "",
-   "status": "pending"
+   "status": "live"
   },
   {
    "id": "wed-sabrina-naseri",
    "section": "wed",
    "name": "Sabrina Naseri",
-   "agent": "",
-   "slogan": "",
-   "url": "",
+   "agent": "SkinSync",
+   "slogan": "SkinSync reviews your skincare routine, catches ingredients that clash/are used at the wrong time, and tells you what's actually helping your skin.",
+   "url": "https://skinsync-1.ai.studio/",
    "note": "",
-   "status": "pending"
+   "status": "live"
   },
   {
    "id": "wed-david-nguyen",
@@ -335,9 +335,9 @@ window.SHOWCASE_DATA = {
    "name": "Deborah Osime",
    "agent": "Blendr",
    "slogan": "Your AI beauty assistant for personalized makeup and shade matching.",
-   "url": "",
+   "url": "https://blendr.ai.studio/",
    "note": "",
-   "status": "registered"
+   "status": "live"
   },
   {
    "id": "wed-jaybe-penny",
@@ -413,21 +413,21 @@ window.SHOWCASE_DATA = {
    "id": "wed-dennis-tran",
    "section": "wed",
    "name": "Dennis Tran",
-   "agent": "",
-   "slogan": "",
-   "url": "",
+   "agent": "CarCare",
+   "slogan": "Car Care Agent that helps car owners stay on top of maintenance, recalls, and car problems",
+   "url": "https://car-care-agent.onrender.com/",
    "note": "",
-   "status": "pending"
+   "status": "live"
   },
   {
    "id": "wed-jacky-tran",
    "section": "wed",
    "name": "Jacky Tran",
-   "agent": "",
-   "slogan": "",
-   "url": "",
+   "agent": "TripShift",
+   "slogan": "Plans change. Your adventure doesn't have to.",
+   "url": "https://jtran1591-tripshift.hf.space/",
    "note": "",
-   "status": "pending"
+   "status": "live"
   },
   {
    "id": "wed-nhi-vu",
@@ -435,9 +435,9 @@ window.SHOWCASE_DATA = {
    "name": "Nhi Vu",
    "agent": "Toss Up",
    "slogan": "A decision as quick as a coin flip.",
-   "url": "",
+   "url": "https://toss-up.onrender.com/",
    "note": "",
-   "status": "registered"
+   "status": "live"
   },
   {
    "id": "wed-safia-yussuf",
