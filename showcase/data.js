@@ -1,5 +1,5 @@
 window.SHOWCASE_DATA = {
- "generated": "2026-12-02 09:50",
+ "generated": "2026-12-02 09:55",
  "sections": [
   {
    "id": "wed",
@@ -273,7 +273,7 @@ window.SHOWCASE_DATA = {
    "id": "wed-katherine-marroquin",
    "section": "wed",
    "name": "Katherine Marroquin",
-   "agent": "",
+   "agent": "Juni",
    "slogan": "A spanish school scout that help planing your study abroad in latin america experience",
    "url": "http://www.juni.lol/",
    "note": "",
