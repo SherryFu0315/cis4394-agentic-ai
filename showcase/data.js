@@ -1,5 +1,5 @@
 window.SHOWCASE_DATA = {
- "generated": "2026-12-02 21:30",
+ "generated": "2026-12-02 21:38",
  "sections": [
   {
    "id": "wed",
@@ -327,7 +327,11 @@ window.SHOWCASE_DATA = {
    "slogan": "Upload. Ask. Accelerate.",
    "url": "https://screenshot-sweet-spot-21.lovable.app/",
    "note": "",
-   "status": "live"
+   "status": "live",
+   "images": [
+    "img/wed-david-nguyen-1.jpg",
+    "img/wed-david-nguyen-2.jpg"
+   ]
   },
   {
    "id": "wed-deborah-osime",
