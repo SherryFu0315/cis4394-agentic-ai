@@ -1,5 +1,5 @@
 window.SHOWCASE_DATA = {
- "generated": "2026-12-03 01:21",
+ "generated": "2026-12-03 16:31",
  "sections": [
   {
    "id": "wed",
@@ -14,8 +14,8 @@ window.SHOWCASE_DATA = {
    "label": "Thursday 4:30",
    "short": "Thu",
    "total": 47,
-   "live": 20,
-   "registered": 3
+   "live": 32,
+   "registered": 4
   }
  ],
  "projects": [
@@ -479,19 +479,19 @@ window.SHOWCASE_DATA = {
    "name": "Estela Acosta Herrera",
    "agent": "Rush Hour",
    "slogan": "An AI that keeps the lunch rush from burying the person bagging your food",
-   "url": "",
+   "url": "https://deport-sacred-legibly.ngrok-free.dev/",
    "note": "",
-   "status": "registered"
+   "status": "live"
   },
   {
    "id": "thu-daniel-adewumi",
    "section": "thu",
    "name": "Daniel Adewumi",
-   "agent": "",
-   "slogan": "",
-   "url": "",
+   "agent": "Fourth & Stat",
+   "slogan": "Stop guessing lines. Start comparing numbers.",
+   "url": "https://ai.studio/apps/c602821e-4eaf-49cb-acb5-66c54299a438",
    "note": "",
-   "status": "pending"
+   "status": "live"
   },
   {
    "id": "thu-aileen-alcantara",
@@ -527,11 +527,11 @@ window.SHOWCASE_DATA = {
    "id": "thu-ty-brown",
    "section": "thu",
    "name": "Ty Brown",
-   "agent": "",
-   "slogan": "",
-   "url": "",
+   "agent": "PropScout",
+   "slogan": "An AI bot that helps picking props on Prizepicks and Underdog so that you can actually profit and not lose money",
+   "url": "https://a5f5f8837aedd45e13.gradio.live",
    "note": "",
-   "status": "pending"
+   "status": "live"
   },
   {
    "id": "thu-imad-cisse",
@@ -547,11 +547,11 @@ window.SHOWCASE_DATA = {
    "id": "thu-camren-cobb",
    "section": "thu",
    "name": "Camren Cobb",
-   "agent": "",
+   "agent": "Data analysis for sports",
    "slogan": "",
    "url": "",
    "note": "",
-   "status": "pending"
+   "status": "registered"
   },
   {
    "id": "thu-emilio-cruz",
@@ -567,11 +567,11 @@ window.SHOWCASE_DATA = {
    "id": "thu-krislainy-delarosa",
    "section": "thu",
    "name": "Krislainy Delarosa",
-   "agent": "",
-   "slogan": "",
-   "url": "",
+   "agent": "Planora AI",
+   "slogan": "Planora AI turns your assignments, work shifts, and personal commitments into one clear plan.",
+   "url": "https://planora-ai-by1t.onrender.com/",
    "note": "",
-   "status": "pending"
+   "status": "live"
   },
   {
    "id": "thu-arya-devkota",
@@ -596,12 +596,12 @@ window.SHOWCASE_DATA = {
   {
    "id": "thu-sam-fields",
    "section": "thu",
-   "name": "Sam Fields",
-   "agent": "",
-   "slogan": "",
-   "url": "",
+   "name": "Samuel Fields",
+   "agent": "HealthClaim AI",
+   "slogan": "An agent that investigates consumer health claims using PubMed research and FDA and FTC guidance, then explains the evidence.",
+   "url": "https://547f12a5cfcbcb9239.gradio.live/",
    "note": "",
-   "status": "pending"
+   "status": "live"
   },
   {
    "id": "thu-christina-fisseha",
@@ -617,11 +617,11 @@ window.SHOWCASE_DATA = {
    "id": "thu-vincent-googe",
    "section": "thu",
    "name": "Vincent Googe",
-   "agent": "",
-   "slogan": "",
-   "url": "",
+   "agent": "Policy Agreement Analyzer",
+   "slogan": "An AI-powered contract analysis tool that uses specialized agents to identify financial obligations, key responsiblities, and potential risks in agreements, while having human oversight.",
+   "url": "https://huggingface.co/spaces/vgooge223/policy-agreement-analyzer",
    "note": "",
-   "status": "pending"
+   "status": "live"
   },
   {
    "id": "thu-jonathan-guest",
@@ -629,7 +629,7 @@ window.SHOWCASE_DATA = {
    "name": "Jonathan Guest",
    "agent": "AI Vulnerability Research Agent",
    "slogan": "An AI-powered agent that researches cybersecurity vulnerabilities using trusted sources to help security teams assess risks and prioritize remediation.",
-   "url": "https://08c5046bfe33a18274.gradio.live",
+   "url": "https://08c5046bfe33a18274.gradio.live/",
    "note": "",
    "status": "live"
   },
@@ -647,11 +647,11 @@ window.SHOWCASE_DATA = {
    "id": "thu-nathan-huynh",
    "section": "thu",
    "name": "Nathan Huynh",
-   "agent": "",
-   "slogan": "",
-   "url": "",
+   "agent": "StudyMate",
+   "slogan": "Agent tool that helps you prepare and study for upcoming exams.",
+   "url": "https://share.gemini.google/i0Yd0y241wsS",
    "note": "",
-   "status": "pending"
+   "status": "live"
   },
   {
    "id": "thu-sara-jean-charles",
@@ -659,9 +659,9 @@ window.SHOWCASE_DATA = {
    "name": "Sara Jean-Charles",
    "agent": "WikiWise",
    "slogan": "AI-powered documentation quality management agent",
-   "url": "",
+   "url": "https://huggingface.co/spaces/Saradghine/documentation-review-agent",
    "note": "",
-   "status": "registered"
+   "status": "live"
   },
   {
    "id": "thu-saron-lakew",
@@ -678,7 +678,7 @@ window.SHOWCASE_DATA = {
    "section": "thu",
    "name": "Sang Le",
    "agent": "Grid-AIron",
-   "slogan": "Touch down with statistics through Grid-AIron.",
+   "slogan": "NFL AI assistant with in depth and up to date analysis with two sided views and break down",
    "url": "https://gemini.google.com/customize/skills/d/1IC-luAyAqdxXaLVNJOBGkDt9E22OfZpw?usp=sharing",
    "note": "",
    "status": "live"
@@ -697,11 +697,11 @@ window.SHOWCASE_DATA = {
    "id": "thu-anjiya-macheswala",
    "section": "thu",
    "name": "Anjiya Macheswala",
-   "agent": "",
-   "slogan": "",
-   "url": "",
+   "agent": "Customer Match",
+   "slogan": "Upselling agent",
+   "url": "https://customermatch-jewelry-demo.dyedhouse10.chatgpt.site/",
    "note": "",
-   "status": "pending"
+   "status": "live"
   },
   {
    "id": "thu-karan-menon",
@@ -766,9 +766,9 @@ window.SHOWCASE_DATA = {
   {
    "id": "thu-haonam-nguyen",
    "section": "thu",
-   "name": "Haonam Nguyen",
+   "name": "HaoNam Nguyen",
    "agent": "Waypoint",
-   "slogan": "Plan any city in minutes: approve the places AI suggests and get a day-by-day itinerary.",
+   "slogan": "Plan any city in minutes: approve the places AI suggests and get a day-by-day itinerary",
    "url": "https://bullring-hankering-silent.ngrok-free.dev/",
    "note": "",
    "status": "live"
@@ -787,11 +787,11 @@ window.SHOWCASE_DATA = {
    "id": "thu-afope-olumide",
    "section": "thu",
    "name": "Afope Olumide",
-   "agent": "",
-   "slogan": "",
+   "agent": "Rez.Review AI",
+   "slogan": "Where Skills Meet Opportunities( AI System that reviews resumes and provides a potential match based on similarity)",
    "url": "",
-   "note": "",
-   "status": "pending"
+   "note": "Rez.Review - AI Resume-to-Job Matching & ATS Intelligence",
+   "status": "registered"
   },
   {
    "id": "thu-david-ore",
@@ -799,7 +799,7 @@ window.SHOWCASE_DATA = {
    "name": "David Ore",
    "agent": "Xora",
    "slogan": "Excel-like multi AI agent system that helps education teams at museums, theatres, etc scan booking records and compare attendance between different regions",
-   "url": "https://rough-numerous-connecting-tee.trycloudflare.com/",
+   "url": "https://843eb1b1246c4c2e7f.gradio.live",
    "note": "",
    "status": "live"
   },
@@ -807,21 +807,21 @@ window.SHOWCASE_DATA = {
    "id": "thu-sharif-oseitutu",
    "section": "thu",
    "name": "Sharif Oseitutu",
-   "agent": "",
-   "slogan": "",
-   "url": "",
+   "agent": "LabLens",
+   "slogan": "An AI agent that reads your lab results and presents Information in 8th grade level clarity, Gives Advice and questions for a doctor based on the lab information provided.",
+   "url": "https://radiant-dodol-0f23a4.netlify.app",
    "note": "",
-   "status": "pending"
+   "status": "live"
   },
   {
    "id": "thu-erik-perez",
    "section": "thu",
    "name": "Erik Perez",
-   "agent": "",
-   "slogan": "",
-   "url": "",
+   "agent": "Weather Situational Awareness Portal",
+   "slogan": "Assess the weather conditions of logisitcs routes.",
+   "url": "https://weather-situational-awareness.ai.studio",
    "note": "",
-   "status": "pending"
+   "status": "live"
   },
   {
    "id": "thu-t-darius-reed",
@@ -837,11 +837,11 @@ window.SHOWCASE_DATA = {
    "id": "thu-khaliyah-reynolds",
    "section": "thu",
    "name": "Khaliyah Reynolds",
-   "agent": "",
-   "slogan": "",
+   "agent": "AutoLaunch AI",
+   "slogan": "Autonomous Al Agent system that researches, stress-tests, and builds launch-ready startup blueprints.",
    "url": "",
    "note": "",
-   "status": "pending"
+   "status": "registered"
   },
   {
    "id": "thu-kasheef-richards",
@@ -897,11 +897,11 @@ window.SHOWCASE_DATA = {
    "id": "thu-tina-tran",
    "section": "thu",
    "name": "Tina Tran",
-   "agent": "",
-   "slogan": "",
-   "url": "",
+   "agent": "Daily Specials",
+   "slogan": "From prompt to plate, on the daily.",
+   "url": "https://f3605d3a92a0e3f01e.gradio.live",
    "note": "",
-   "status": "pending"
+   "status": "live"
   },
   {
    "id": "thu-kushal-tummala",
