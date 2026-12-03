@@ -1,5 +1,5 @@
 window.SHOWCASE_DATA = {
- "generated": "2026-12-03 16:31",
+ "generated": "2026-12-03 17:16",
  "sections": [
   {
    "id": "wed",
@@ -14,8 +14,8 @@ window.SHOWCASE_DATA = {
    "label": "Thursday 4:30",
    "short": "Thu",
    "total": 47,
-   "live": 32,
-   "registered": 4
+   "live": 40,
+   "registered": 3
   }
  ],
  "projects": [
@@ -499,7 +499,7 @@ window.SHOWCASE_DATA = {
    "name": "Aileen Alcantara",
    "agent": "Supplier Performance",
    "slogan": "An Ai that assists with you picking the right supplier for your company seeing how they perform",
-   "url": "https://809fc149d32051c744.gradio.live/",
+   "url": "https://ef81e4b4abe8a51f94.gradio.live/",
    "note": "",
    "status": "live"
   },
@@ -517,11 +517,11 @@ window.SHOWCASE_DATA = {
    "id": "thu-kendrick-atamaya",
    "section": "thu",
    "name": "Kendrick Atamaya",
-   "agent": "",
-   "slogan": "",
+   "agent": "GradeGuru",
+   "slogan": "Helps Calculate your final grade score needed based on your current grade, target grade and exam weight, and also creates study plan for said goal grade.",
    "url": "",
    "note": "",
-   "status": "pending"
+   "status": "registered"
   },
   {
    "id": "thu-ty-brown",
@@ -548,20 +548,20 @@ window.SHOWCASE_DATA = {
    "section": "thu",
    "name": "Camren Cobb",
    "agent": "Data analysis for sports",
-   "slogan": "",
+   "slogan": "An Ai that researches sports data for athletes",
    "url": "",
-   "note": "",
+   "note": "file:///C:/Users/rodar/.gemini/antigravity/scratch/sportbot/website/index.html",
    "status": "registered"
   },
   {
    "id": "thu-emilio-cruz",
    "section": "thu",
    "name": "Emilio Cruz",
-   "agent": "",
-   "slogan": "",
-   "url": "",
+   "agent": "ProfitAgent",
+   "slogan": "Flip smarter. Know your profit before you sell.",
+   "url": "https://profitagent.ai.studio/",
    "note": "",
-   "status": "pending"
+   "status": "live"
   },
   {
    "id": "thu-krislainy-delarosa",
@@ -649,7 +649,7 @@ window.SHOWCASE_DATA = {
    "name": "Nathan Huynh",
    "agent": "StudyMate",
    "slogan": "Agent tool that helps you prepare and study for upcoming exams.",
-   "url": "https://share.gemini.google/i0Yd0y241wsS",
+   "url": "https://share.gemini.google/5e8Srpdg2MTt",
    "note": "",
    "status": "live"
   },
@@ -667,18 +667,18 @@ window.SHOWCASE_DATA = {
    "id": "thu-saron-lakew",
    "section": "thu",
    "name": "Saron Lakew",
-   "agent": "",
-   "slogan": "",
-   "url": "",
+   "agent": "carer match AI",
+   "slogan": "Find your next early career oppertunity today!",
+   "url": "https://careermatch-ai-saron.streamlit.app/",
    "note": "",
-   "status": "pending"
+   "status": "live"
   },
   {
    "id": "thu-sang-le",
    "section": "thu",
    "name": "Sang Le",
    "agent": "Grid-AIron",
-   "slogan": "NFL AI assistant with in depth and up to date analysis with two sided views and break down",
+   "slogan": "NFL AI assistant with in depth and up to date analysis with two sided views and assessment",
    "url": "https://gemini.google.com/customize/skills/d/1IC-luAyAqdxXaLVNJOBGkDt9E22OfZpw?usp=sharing",
    "note": "",
    "status": "live"
@@ -729,9 +729,9 @@ window.SHOWCASE_DATA = {
    "name": "Shafin Mrinmoy",
    "agent": "CareerPath Ai",
    "slogan": "CareerPath AI finds and ranks job matches, identifies resume gaps, and drafts follow-up emails.",
-   "url": "",
+   "url": "https://careerpath-ai-workbench.finalweaver7.chatgpt.site/",
    "note": "",
-   "status": "registered"
+   "status": "live"
   },
   {
    "id": "thu-caleb-muah",
@@ -747,11 +747,11 @@ window.SHOWCASE_DATA = {
    "id": "thu-namdi-nantambu",
    "section": "thu",
    "name": "Namdi Nantambu",
-   "agent": "",
-   "slogan": "",
-   "url": "",
+   "agent": "Box Score",
+   "slogan": "Your meeting's backend",
+   "url": "https://46cb31a6dbcf061784.gradio.live/",
    "note": "",
-   "status": "pending"
+   "status": "live"
   },
   {
    "id": "thu-jemima-ngomba-kabamba",
@@ -769,7 +769,7 @@ window.SHOWCASE_DATA = {
    "name": "HaoNam Nguyen",
    "agent": "Waypoint",
    "slogan": "Plan any city in minutes: approve the places AI suggests and get a day-by-day itinerary",
-   "url": "https://bullring-hankering-silent.ngrok-free.dev/",
+   "url": "http://10.200.228.38:8501/",
    "note": "",
    "status": "live"
   },
@@ -777,11 +777,11 @@ window.SHOWCASE_DATA = {
    "id": "thu-emily-nguyen",
    "section": "thu",
    "name": "Emily Nguyen",
-   "agent": "",
-   "slogan": "",
-   "url": "",
+   "agent": "FinSight",
+   "slogan": "An AI decision agent determine your finance choices based of your situation",
+   "url": "https://thefinsight.streamlit.app/",
    "note": "",
-   "status": "pending"
+   "status": "live"
   },
   {
    "id": "thu-afope-olumide",
@@ -799,7 +799,7 @@ window.SHOWCASE_DATA = {
    "name": "David Ore",
    "agent": "Xora",
    "slogan": "Excel-like multi AI agent system that helps education teams at museums, theatres, etc scan booking records and compare attendance between different regions",
-   "url": "https://843eb1b1246c4c2e7f.gradio.live",
+   "url": "https://843eb1b1246c4c2e7f.gradio.live/",
    "note": "",
    "status": "live"
   },
@@ -839,9 +839,9 @@ window.SHOWCASE_DATA = {
    "name": "Khaliyah Reynolds",
    "agent": "AutoLaunch AI",
    "slogan": "Autonomous Al Agent system that researches, stress-tests, and builds launch-ready startup blueprints.",
-   "url": "",
+   "url": "https://autolaunch-ai.ai.studio/",
    "note": "",
-   "status": "registered"
+   "status": "live"
   },
   {
    "id": "thu-kasheef-richards",
@@ -857,11 +857,11 @@ window.SHOWCASE_DATA = {
    "id": "thu-myiah-roseman",
    "section": "thu",
    "name": "Myiah Roseman",
-   "agent": "",
-   "slogan": "",
-   "url": "",
+   "agent": "ATTUNE AI",
+   "slogan": "communication organizer agent",
+   "url": "https://1f8dc883b078e582ba.gradio.live/",
    "note": "",
-   "status": "pending"
+   "status": "live"
   },
   {
    "id": "thu-eduardo-silviano-martinez",
@@ -889,7 +889,7 @@ window.SHOWCASE_DATA = {
    "name": "Kelly Tran",
    "agent": "DentaFits",
    "slogan": "Know what your dental care will cost before you book it",
-   "url": "https://b59e175d90ef5c2177.gradio.live/",
+   "url": "https://b8e99e074302073a94.gradio.live",
    "note": "",
    "status": "live"
   },
@@ -899,7 +899,7 @@ window.SHOWCASE_DATA = {
    "name": "Tina Tran",
    "agent": "Daily Specials",
    "slogan": "From prompt to plate, on the daily.",
-   "url": "https://f3605d3a92a0e3f01e.gradio.live",
+   "url": "https://0b083ec82bade62b9d.gradio.live",
    "note": "",
    "status": "live"
   },
@@ -927,11 +927,11 @@ window.SHOWCASE_DATA = {
    "id": "thu-micah-williams",
    "section": "thu",
    "name": "Micah Williams",
-   "agent": "",
-   "slogan": "",
-   "url": "",
+   "agent": "Shop OS AI",
+   "slogan": "AI-powered intake · Real-time parts tracking · Happy customers — all in one platform built for the shop floo",
+   "url": "https://shop-os-class.vercel.app/",
    "note": "",
-   "status": "pending"
+   "status": "live"
   }
  ]
 };
