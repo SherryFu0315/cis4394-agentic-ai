@@ -1,5 +1,5 @@
 window.SHOWCASE_DATA = {
- "generated": "2026-12-03 17:53",
+ "generated": "2026-12-03 17:59",
  "sections": [
   {
    "id": "wed",
@@ -483,7 +483,8 @@ window.SHOWCASE_DATA = {
    "url": "https://deport-sacred-legibly.ngrok-free.dev/",
    "note": "",
    "status": "live",
-   "temp": true
+   "temp": true,
+   "offwifi": true
   },
   {
    "id": "thu-daniel-adewumi",
@@ -754,7 +755,7 @@ window.SHOWCASE_DATA = {
    "name": "Namdi Nantambu",
    "agent": "Box Score",
    "slogan": "Your meeting's backend",
-   "url": "https://46cb31a6dbcf061784.gradio.live/",
+   "url": "https://box-score-a28r.onrender.com/",
    "note": "",
    "status": "live"
   },
@@ -777,7 +778,8 @@ window.SHOWCASE_DATA = {
    "url": "https://bullring-hankering-silent.ngrok-free.dev/",
    "note": "",
    "status": "live",
-   "temp": true
+   "temp": true,
+   "offwifi": true
   },
   {
    "id": "thu-emily-nguyen",
@@ -859,7 +861,8 @@ window.SHOWCASE_DATA = {
    "url": "https://shifter-subtly-speak.ngrok-free.dev",
    "note": "",
    "status": "live",
-   "temp": true
+   "temp": true,
+   "offwifi": true
   },
   {
    "id": "thu-myiah-roseman",

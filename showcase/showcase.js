@@ -115,6 +115,7 @@
       h += '<p class="slogan">' + esc(p.slogan) + '</p>';
       h += '<p class="by">by ' + esc(p.name) + '</p>';
       if (p.temp) h += '<p class="temp" title="This link only works while the builder keeps the app running">Temporary link · review this one now</p>';
+      if (p.offwifi) h += '<p class="temp wifi" title="The campus network blocks part of this link">Blank on campus Wi-Fi · open it on mobile data</p>';
       if (p.note) h += '<p class="note">Note from the builder: ' + esc(p.note) + '</p>';
       if (p.images && p.images.length) {
         h += '<div class="shots">';

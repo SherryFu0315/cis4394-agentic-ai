@@ -91,3 +91,4 @@ dialog.who .actions,dialog.rate .actions{display:flex;flex-wrap:wrap;gap:10px;ma
 dialog.who .preview{margin:10px 0 0;padding:10px 12px;background:var(--blue-soft);border-radius:9px;color:var(--ink)}
 
 .booth .temp{display:inline-block;align-self:flex-start;margin:6px 0 0;padding:3px 10px;border-radius:999px;background:#fff1d6;color:#7a4a00;border:1px solid #e6b655;font-size:var(--fs-xs);font-weight:600}
+.booth .temp.wifi{background:#e3edff;color:#12397a;border-color:#8fb0ea}
