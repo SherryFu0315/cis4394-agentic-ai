@@ -1,5 +1,5 @@
 window.SHOWCASE_DATA = {
- "generated": "2026-12-02 14:40",
+ "generated": "2026-12-02 21:30",
  "sections": [
   {
    "id": "wed",
@@ -14,8 +14,8 @@ window.SHOWCASE_DATA = {
    "label": "Thursday 4:30",
    "short": "Thu",
    "total": 47,
-   "live": 11,
-   "registered": 2
+   "live": 12,
+   "registered": 3
   }
  ],
  "projects": [
@@ -325,7 +325,7 @@ window.SHOWCASE_DATA = {
    "name": "David Nguyen",
    "agent": "Sales Analysis Agent",
    "slogan": "Upload. Ask. Accelerate.",
-   "url": "https://880f87b7c6e2aea245.gradio.live/",
+   "url": "https://screenshot-sweet-spot-21.lovable.app/",
    "note": "",
    "status": "live"
   },
@@ -493,11 +493,11 @@ window.SHOWCASE_DATA = {
    "id": "thu-aileen-alcantara",
    "section": "thu",
    "name": "Aileen Alcantara",
-   "agent": "",
-   "slogan": "",
-   "url": "",
+   "agent": "Supplier Performance",
+   "slogan": "An Ai that assists with you picking the right supplier for your company seeing how they perform",
+   "url": "https://809fc149d32051c744.gradio.live/",
    "note": "",
-   "status": "pending"
+   "status": "live"
   },
   {
    "id": "thu-yusra-ali",
@@ -723,11 +723,11 @@ window.SHOWCASE_DATA = {
    "id": "thu-shafin-mrinmoy",
    "section": "thu",
    "name": "Shafin Mrinmoy",
-   "agent": "",
-   "slogan": "",
+   "agent": "CareerPath Ai",
+   "slogan": "CareerPath AI finds and ranks job matches, identifies resume gaps, and drafts follow-up emails.",
    "url": "",
    "note": "",
-   "status": "pending"
+   "status": "registered"
   },
   {
    "id": "thu-caleb-muah",
