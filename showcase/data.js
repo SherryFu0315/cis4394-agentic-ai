@@ -1,5 +1,5 @@
 window.SHOWCASE_DATA = {
- "generated": "2026-12-02 21:38",
+ "generated": "2026-12-03 01:21",
  "sections": [
   {
    "id": "wed",
@@ -14,7 +14,7 @@ window.SHOWCASE_DATA = {
    "label": "Thursday 4:30",
    "short": "Thu",
    "total": 47,
-   "live": 12,
+   "live": 20,
    "registered": 3
   }
  ],
@@ -477,11 +477,11 @@ window.SHOWCASE_DATA = {
    "id": "thu-estela-acosta-herrera",
    "section": "thu",
    "name": "Estela Acosta Herrera",
-   "agent": "",
-   "slogan": "",
+   "agent": "Rush Hour",
+   "slogan": "An AI that keeps the lunch rush from burying the person bagging your food",
    "url": "",
    "note": "",
-   "status": "pending"
+   "status": "registered"
   },
   {
    "id": "thu-daniel-adewumi",
@@ -507,11 +507,11 @@ window.SHOWCASE_DATA = {
    "id": "thu-yusra-ali",
    "section": "thu",
    "name": "Yusra Ali",
-   "agent": "",
-   "slogan": "",
-   "url": "",
+   "agent": "JOB APPLICATION COPILOT",
+   "slogan": "Job Application Copilot turns long job postings into clear, structured summaries with a built-in quality check so students can evaluate opportunities faster.",
+   "url": "https://share.gemini.google/XQ9IOGnz1MH5",
    "note": "",
-   "status": "pending"
+   "status": "live"
   },
   {
    "id": "thu-kendrick-atamaya",
@@ -577,21 +577,21 @@ window.SHOWCASE_DATA = {
    "id": "thu-arya-devkota",
    "section": "thu",
    "name": "Arya Devkota",
-   "agent": "",
-   "slogan": "",
-   "url": "",
+   "agent": "Caliper",
+   "slogan": "A sewing companion that helps with everything to do with sewing, from thread tension to creating garments",
+   "url": "https://caliper-atelier.onrender.com/",
    "note": "",
-   "status": "pending"
+   "status": "live"
   },
   {
    "id": "thu-jaisuma-faburay",
    "section": "thu",
    "name": "Jaisuma Faburay",
-   "agent": "",
-   "slogan": "",
-   "url": "",
+   "agent": "PremierPreneur",
+   "slogan": "An AI decision assistant that helps small retailers decide what to restock, which discounts pay off and why profit changed, using their own sales data.",
+   "url": "https://jaifaburay--premierpreneur-web.us-east.modal.run/",
    "note": "",
-   "status": "pending"
+   "status": "live"
   },
   {
    "id": "thu-sam-fields",
@@ -627,21 +627,21 @@ window.SHOWCASE_DATA = {
    "id": "thu-jonathan-guest",
    "section": "thu",
    "name": "Jonathan Guest",
-   "agent": "",
-   "slogan": "",
-   "url": "",
+   "agent": "AI Vulnerability Research Agent",
+   "slogan": "An AI-powered agent that researches cybersecurity vulnerabilities using trusted sources to help security teams assess risks and prioritize remediation.",
+   "url": "https://08c5046bfe33a18274.gradio.live",
    "note": "",
-   "status": "pending"
+   "status": "live"
   },
   {
    "id": "thu-kevin-ho",
    "section": "thu",
    "name": "Kevin Ho",
-   "agent": "",
-   "slogan": "",
-   "url": "",
+   "agent": "RiskPilot",
+   "slogan": "An AI agent that guides beginners in cybersecurity through qualitative reasoning and quantitative risk assessment",
+   "url": "https://kho24.github.io/RiskPilot/",
    "note": "",
-   "status": "pending"
+   "status": "live"
   },
   {
    "id": "thu-nathan-huynh",
@@ -797,11 +797,11 @@ window.SHOWCASE_DATA = {
    "id": "thu-david-ore",
    "section": "thu",
    "name": "David Ore",
-   "agent": "",
-   "slogan": "",
-   "url": "",
+   "agent": "Xora",
+   "slogan": "Excel-like multi AI agent system that helps education teams at museums, theatres, etc scan booking records and compare attendance between different regions",
+   "url": "https://rough-numerous-connecting-tee.trycloudflare.com/",
    "note": "",
-   "status": "pending"
+   "status": "live"
   },
   {
    "id": "thu-sharif-oseitutu",
@@ -848,7 +848,7 @@ window.SHOWCASE_DATA = {
    "section": "thu",
    "name": "Kasheef Richards",
    "agent": "DAITA",
-   "slogan": "An agentic data science workflow tool",
+   "slogan": "DAITA is a conversational data science workspace that helps users explore, prepare, visualize, and model data through chat and voice, with editable Python code and built-in validation.",
    "url": "https://shifter-subtly-speak.ngrok-free.dev",
    "note": "",
    "status": "live"
@@ -889,9 +889,9 @@ window.SHOWCASE_DATA = {
    "name": "Kelly Tran",
    "agent": "DentaFits",
    "slogan": "Know what your dental care will cost before you book it",
-   "url": "",
-   "note": "Link will be updated morning day of class (bc it is running on my computer's terminal)",
-   "status": "registered"
+   "url": "https://b59e175d90ef5c2177.gradio.live/",
+   "note": "",
+   "status": "live"
   },
   {
    "id": "thu-tina-tran",
@@ -917,11 +917,11 @@ window.SHOWCASE_DATA = {
    "id": "thu-lauryn-white",
    "section": "thu",
    "name": "Lauryn White",
-   "agent": "",
-   "slogan": "",
-   "url": "",
+   "agent": "Lawgic",
+   "slogan": "Legal guidance made easy and accessible",
+   "url": "https://lawgiclegal.netlify.app/",
    "note": "",
-   "status": "pending"
+   "status": "live"
   },
   {
    "id": "thu-micah-williams",
