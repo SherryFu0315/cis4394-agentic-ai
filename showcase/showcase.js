@@ -75,6 +75,7 @@
     if (state.sort === 'name') return byLast(a, b);
     if (state.sort === 'agent') return (a.agent || '￿').localeCompare(b.agent || '￿');
     var ra = rank(a), rb = rank(b); if (ra !== rb) return ra - rb;
+    if (ra === 0 && !!a.temp !== !!b.temp) return a.temp ? -1 : 1;   /* temporary links first: they may be gone later */
     if (state.sort === 'crowd') { var ca = count(a.id), cb = count(b.id); if (ca !== cb) return ca - cb; }
     if (state.sort === 'fewest') { var fa = rc(a.id), fb = rc(b.id); if (fa !== fb) return fa - fb; }
     return shuffleRank[a.id] - shuffleRank[b.id];
@@ -113,6 +114,7 @@
       h += '<h3>' + esc(p.agent || 'Untitled agent') + '</h3>';
       h += '<p class="slogan">' + esc(p.slogan) + '</p>';
       h += '<p class="by">by ' + esc(p.name) + '</p>';
+      if (p.temp) h += '<p class="temp" title="This link only works while the builder keeps the app running">Temporary link · review this one now</p>';
       if (p.note) h += '<p class="note">Note from the builder: ' + esc(p.note) + '</p>';
       if (p.images && p.images.length) {
         h += '<div class="shots">';

@@ -1,5 +1,5 @@
 window.SHOWCASE_DATA = {
- "generated": "2026-12-03 17:23",
+ "generated": "2026-12-03 17:53",
  "sections": [
   {
    "id": "wed",
@@ -14,8 +14,8 @@ window.SHOWCASE_DATA = {
    "label": "Thursday 4:30",
    "short": "Thu",
    "total": 47,
-   "live": 40,
-   "registered": 3
+   "live": 43,
+   "registered": 0
   }
  ],
  "projects": [
@@ -147,7 +147,8 @@ window.SHOWCASE_DATA = {
    "slogan": "A Qur'an teacher's assistant in evaluating students and saving data",
    "url": "https://a8c02838ef19277fb6.gradio.live/",
    "note": "",
-   "status": "live"
+   "status": "live",
+   "temp": true
   },
   {
    "id": "wed-lucky-dang",
@@ -481,7 +482,8 @@ window.SHOWCASE_DATA = {
    "slogan": "An AI that keeps the lunch rush from burying the person bagging your food",
    "url": "https://deport-sacred-legibly.ngrok-free.dev/",
    "note": "",
-   "status": "live"
+   "status": "live",
+   "temp": true
   },
   {
    "id": "thu-daniel-adewumi",
@@ -519,9 +521,9 @@ window.SHOWCASE_DATA = {
    "name": "Kendrick Atamaya",
    "agent": "GradeGuru",
    "slogan": "Helps Calculate your final grade score needed based on your current grade, target grade and exam weight, and also creates study plan for said goal grade.",
-   "url": "",
+   "url": "https://igradeguru.ai.studio/",
    "note": "",
-   "status": "registered"
+   "status": "live"
   },
   {
    "id": "thu-ty-brown",
@@ -529,9 +531,10 @@ window.SHOWCASE_DATA = {
    "name": "Ty Brown",
    "agent": "PropScout",
    "slogan": "An AI bot that helps picking props on Prizepicks and Underdog so that you can actually profit and not lose money",
-   "url": "https://a5f5f8837aedd45e13.gradio.live",
+   "url": "https://a5f5f8837aedd45e13.gradio.live/",
    "note": "",
-   "status": "live"
+   "status": "live",
+   "temp": true
   },
   {
    "id": "thu-imad-cisse",
@@ -549,9 +552,9 @@ window.SHOWCASE_DATA = {
    "name": "Camren Cobb",
    "agent": "Data analysis for sports",
    "slogan": "An Ai that researches sports data for athletes",
-   "url": "",
-   "note": "file:///C:/Users/rodar/.gemini/antigravity/scratch/sportbot/website/index.html",
-   "status": "registered"
+   "url": "https://incandescent-kitsune-5c35c5.netlify.app/",
+   "note": "",
+   "status": "live"
   },
   {
    "id": "thu-emilio-cruz",
@@ -631,7 +634,8 @@ window.SHOWCASE_DATA = {
    "slogan": "An AI-powered agent that researches cybersecurity vulnerabilities using trusted sources to help security teams assess risks and prioritize remediation.",
    "url": "https://08c5046bfe33a18274.gradio.live/",
    "note": "",
-   "status": "live"
+   "status": "live",
+   "temp": true
   },
   {
    "id": "thu-kevin-ho",
@@ -699,9 +703,10 @@ window.SHOWCASE_DATA = {
    "name": "Anjiya Macheswala",
    "agent": "Customer Match",
    "slogan": "Upselling agent",
-   "url": "https://customermatch-jewelry-demo.dyedhouse10.chatgpt.site/",
+   "url": "https://7187361f28e3e8d66c.gradio.live/",
    "note": "",
-   "status": "live"
+   "status": "live",
+   "temp": true
   },
   {
    "id": "thu-karan-menon",
@@ -769,9 +774,10 @@ window.SHOWCASE_DATA = {
    "name": "HaoNam Nguyen",
    "agent": "Waypoint",
    "slogan": "Plan any city in minutes: approve the places AI suggests and get a day-by-day itinerary",
-   "url": "http://10.200.228.38:8501/",
+   "url": "https://bullring-hankering-silent.ngrok-free.dev/",
    "note": "",
-   "status": "live"
+   "status": "live",
+   "temp": true
   },
   {
    "id": "thu-emily-nguyen",
@@ -789,9 +795,9 @@ window.SHOWCASE_DATA = {
    "name": "Afope Olumide",
    "agent": "Rez.Review AI",
    "slogan": "Where Skills Meet Opportunities( AI System that reviews resumes and provides a potential match based on similarity)",
-   "url": "",
-   "note": "Rez.Review - AI Resume-to-Job Matching & ATS Intelligence",
-   "status": "registered"
+   "url": "https://lustrous-sable-501b7c.netlify.app/",
+   "note": "",
+   "status": "live"
   },
   {
    "id": "thu-david-ore",
@@ -801,7 +807,8 @@ window.SHOWCASE_DATA = {
    "slogan": "Excel-like multi AI agent system that helps education teams at museums, theatres, etc scan booking records and compare attendance between different regions",
    "url": "https://843eb1b1246c4c2e7f.gradio.live/",
    "note": "",
-   "status": "live"
+   "status": "live",
+   "temp": true
   },
   {
    "id": "thu-sharif-oseitutu",
@@ -851,7 +858,8 @@ window.SHOWCASE_DATA = {
    "slogan": "DAITA is a conversational data science workspace that helps users explore, prepare, visualize, and model data through chat and voice, with editable Python code and built-in validation.",
    "url": "https://shifter-subtly-speak.ngrok-free.dev",
    "note": "",
-   "status": "live"
+   "status": "live",
+   "temp": true
   },
   {
    "id": "thu-myiah-roseman",
@@ -859,16 +867,17 @@ window.SHOWCASE_DATA = {
    "name": "Myiah Roseman",
    "agent": "ATTUNE AI",
    "slogan": "communication organizer agent",
-   "url": "https://1f8dc883b078e582ba.gradio.live/",
+   "url": "https://divine-removal-solely-due.trycloudflare.com/",
    "note": "",
-   "status": "live"
+   "status": "live",
+   "temp": true
   },
   {
    "id": "thu-eduardo-silviano-martinez",
    "section": "thu",
-   "name": "Eduardo Silviano-Martinez",
+   "name": "Eduardo Silviano",
    "agent": "P.U.L.S.E.",
-   "slogan": "Safety agent that cross-checks your symptoms and current prescriptions to surface safe OTC/Rx options and flag dangerous drug interactions.",
+   "slogan": "Cross-checks your symptoms and current prescriptions to surface safe OTC/Rx options and flag dangerous drug interactions.",
    "url": "https://pulse-agent-oi5m.onrender.com/",
    "note": "",
    "status": "live"
@@ -891,7 +900,8 @@ window.SHOWCASE_DATA = {
    "slogan": "Know what your dental care will cost before you book it",
    "url": "https://b8e99e074302073a94.gradio.live",
    "note": "",
-   "status": "live"
+   "status": "live",
+   "temp": true
   },
   {
    "id": "thu-tina-tran",

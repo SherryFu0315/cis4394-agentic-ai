@@ -89,3 +89,5 @@ dialog.who .actions,dialog.rate .actions{display:flex;flex-wrap:wrap;gap:10px;ma
 @media (max-width:640px){dialog.who,dialog.rate{padding:20px 18px}dialog.rate .scale label{width:36px;height:34px}}
 @media (max-width:640px){dialog.rate .scale .end{flex:1 1 45%;margin:2px 0 0}dialog.rate .scale .end:last-child{text-align:right}}
 dialog.who .preview{margin:10px 0 0;padding:10px 12px;background:var(--blue-soft);border-radius:9px;color:var(--ink)}
+
+.booth .temp{display:inline-block;align-self:flex-start;margin:6px 0 0;padding:3px 10px;border-radius:999px;background:#fff1d6;color:#7a4a00;border:1px solid #e6b655;font-size:var(--fs-xs);font-weight:600}
