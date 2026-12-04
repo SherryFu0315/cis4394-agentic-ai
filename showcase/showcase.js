@@ -103,6 +103,12 @@
     return '<span class="rc' + (n === 0 ? ' zero' : '') + '" title="Reviews saved for this agent so far">' + (n === 0 ? 'needs reviews' : n === 1 ? '1 review' : n + ' reviews') + '</span>';
   }
   function metaHtml(p) { return '<span class="meta">' + crowdHtml(p) + rcHtml(p) + '</span>'; }
+  function thumbHtml(p) {
+    if (p.thumb) return '<img class="thumb" src="' + esc(p.thumb) + '" alt="" width="120" height="75" loading="lazy">';
+    var w = String(p.agent || p.name || '?').replace(/[^A-Za-z0-9 ]/g, ' ').trim().split(/\s+/);
+    var ini = ((w[0] || '?').charAt(0) + (w.length > 1 ? w[1].charAt(0) : '')).toUpperCase();
+    return '<span class="thumb mono" aria-hidden="true">' + esc(ini) + '</span>';
+  }
   function card(p) {
     var v = !!visited[p.id], rv = reviewsOn() && p.status === 'live';
     var h = '<li class="booth ' + p.status + (v ? ' visited' : '') + (rv && rated[p.id] ? ' rated' : '') + '" data-id="' + esc(p.id) + '">';
@@ -111,9 +117,8 @@
       h += '<h3><span class="reserved">Booth reserved</span></h3><p class="by">' + esc(p.name) + '</p>';
       h += '<p class="note">Not registered yet. The sign-up sheet link is in the iCollege announcement.</p>';
     } else {
-      h += '<h3>' + esc(p.agent || 'Untitled agent') + '</h3>';
+      h += '<div class="head">' + thumbHtml(p) + '<div class="ttl"><h3>' + esc(p.agent || 'Untitled agent') + '</h3><p class="by">by ' + esc(p.name) + '</p></div></div>';
       h += '<p class="slogan">' + esc(p.slogan) + '</p>';
-      h += '<p class="by">by ' + esc(p.name) + '</p>';
       if (p.temp) h += '<p class="temp" title="This link only works while the builder keeps the app running">Temporary link · review this one now</p>';
       if (p.offwifi) h += '<p class="temp wifi" title="The campus network blocks part of this link">Blank on campus Wi-Fi · open it on mobile data</p>';
       if (p.note) h += '<p class="note">Note from the builder: ' + esc(p.note) + '</p>';

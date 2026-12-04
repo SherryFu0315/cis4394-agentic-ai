@@ -1,5 +1,5 @@
 window.SHOWCASE_DATA = {
- "generated": "2026-12-03 17:59",
+ "generated": "2026-12-03 20:26",
  "sections": [
   {
    "id": "wed",
@@ -14,7 +14,7 @@ window.SHOWCASE_DATA = {
    "label": "Thursday 4:30",
    "short": "Thu",
    "total": 47,
-   "live": 43,
+   "live": 44,
    "registered": 0
   }
  ],
@@ -27,7 +27,8 @@ window.SHOWCASE_DATA = {
    "slogan": "Turn your free time into personalized adventures with less planning and more exploring.",
    "url": "https://sidequest-ai-tlz5.onrender.com/",
    "note": "",
-   "status": "live"
+   "status": "live",
+   "thumb": "img/t/wed-ilma-ahmed.jpg"
   },
   {
    "id": "wed-tarana-ahmed",
@@ -47,7 +48,8 @@ window.SHOWCASE_DATA = {
    "slogan": "Turn missed appointments into kept ones with one smart reminder",
    "url": "https://ismahaanali.github.io/clinicguard/",
    "note": "",
-   "status": "live"
+   "status": "live",
+   "thumb": "img/t/wed-ismahaan-ali.jpg"
   },
   {
    "id": "wed-mozeed-animashaun",
@@ -57,7 +59,8 @@ window.SHOWCASE_DATA = {
    "slogan": "Scouting Your Next Adventure!",
    "url": "https://stadium-scout.onrender.com/",
    "note": "",
-   "status": "live"
+   "status": "live",
+   "thumb": "img/t/wed-mozeed-animashaun.jpg"
   },
   {
    "id": "wed-henok-asrat",
@@ -67,7 +70,8 @@ window.SHOWCASE_DATA = {
    "slogan": "Takes the guesswork out of buying a used car",
    "url": "https://autoscout-ai.ai.studio/",
    "note": "",
-   "status": "live"
+   "status": "live",
+   "thumb": "img/t/wed-henok-asrat.jpg"
   },
   {
    "id": "wed-emily-baca",
@@ -97,7 +101,8 @@ window.SHOWCASE_DATA = {
    "slogan": "If we help MOMs we can help the FUTURE",
    "url": "https://pregnantsupport-weblink-n7opybw7gww2x8tynw9yio.streamlit.app/",
    "note": "",
-   "status": "live"
+   "status": "live",
+   "thumb": "img/t/wed-joshua-brooks.jpg"
   },
   {
    "id": "wed-nayab-butt",
@@ -107,7 +112,8 @@ window.SHOWCASE_DATA = {
    "slogan": "Less Planning, More Exploring!",
    "url": "https://tripsquad-letsgogo.ai.studio/",
    "note": "",
-   "status": "live"
+   "status": "live",
+   "thumb": "img/t/wed-nayab-butt.jpg"
   },
   {
    "id": "wed-roselyn-casa",
@@ -127,7 +133,8 @@ window.SHOWCASE_DATA = {
    "slogan": "Your course, one answer away.",
    "url": "https://mickeyrose-coursenavigationagent.hf.space/",
    "note": "",
-   "status": "live"
+   "status": "live",
+   "thumb": "img/t/wed-mykai-chambers-wilson.jpg"
   },
   {
    "id": "wed-justin-chen",
@@ -137,7 +144,8 @@ window.SHOWCASE_DATA = {
    "slogan": "A new way to help you explore new food options when traveling abroad",
    "url": "https://justinchen3089.github.io/global-foodie/",
    "note": "",
-   "status": "live"
+   "status": "live",
+   "thumb": "img/t/wed-justin-chen.jpg"
   },
   {
    "id": "wed-innaamin-chowdhury",
@@ -148,7 +156,8 @@ window.SHOWCASE_DATA = {
    "url": "https://a8c02838ef19277fb6.gradio.live/",
    "note": "",
    "status": "live",
-   "temp": true
+   "temp": true,
+   "thumb": "img/t/wed-innaamin-chowdhury.jpg"
   },
   {
    "id": "wed-lucky-dang",
@@ -158,7 +167,8 @@ window.SHOWCASE_DATA = {
    "slogan": "Plans personalized, multi-stop real-world experiences. Expect the unexepected",
    "url": "https://anomaly-experience-engine.luckydang1478.chatgpt.site/",
    "note": "",
-   "status": "live"
+   "status": "live",
+   "thumb": "img/t/wed-lucky-dang.jpg"
   },
   {
    "id": "wed-tiffany-dinh",
@@ -168,7 +178,8 @@ window.SHOWCASE_DATA = {
    "slogan": "Every review, Heard!",
    "url": "https://huggingface.co/spaces/Tiff26/echo",
    "note": "",
-   "status": "live"
+   "status": "live",
+   "thumb": "img/t/wed-tiffany-dinh.jpg"
   },
   {
    "id": "wed-ehiremen-ehikhamenor",
@@ -178,7 +189,8 @@ window.SHOWCASE_DATA = {
    "slogan": "The next great partnership starts here.",
    "url": "https://sponsormatch-ai.ai.studio",
    "note": "",
-   "status": "live"
+   "status": "live",
+   "thumb": "img/t/wed-ehiremen-ehikhamenor.jpg"
   },
   {
    "id": "wed-hyesha-gray",
@@ -198,7 +210,8 @@ window.SHOWCASE_DATA = {
    "slogan": "Your semester, organized. Your success, simplified.",
    "url": "https://semestr-planner.lovable.app/",
    "note": "",
-   "status": "live"
+   "status": "live",
+   "thumb": "img/t/wed-sarah-howington.jpg"
   },
   {
    "id": "wed-haizhu-hu",
@@ -208,7 +221,8 @@ window.SHOWCASE_DATA = {
    "slogan": "KnowMyPolicy is a browser-based agent that helps users understand an uploaded auto insurance policy.",
    "url": "https://knowmypolicy-j4xtjmx6n3qo5yyjmlupv4.streamlit.app/",
    "note": "",
-   "status": "live"
+   "status": "live",
+   "thumb": "img/t/wed-haizhu-hu.jpg"
   },
   {
    "id": "wed-raghav-jha",
@@ -228,7 +242,8 @@ window.SHOWCASE_DATA = {
    "slogan": "Your flight's cancelled. Your plan isn't.",
    "url": "https://skyrebook.ai.studio/",
    "note": "",
-   "status": "live"
+   "status": "live",
+   "thumb": "img/t/wed-kavin-kannan.jpg"
   },
   {
    "id": "wed-sinan-karim",
@@ -248,7 +263,8 @@ window.SHOWCASE_DATA = {
    "slogan": "Every clause found, every quote verified",
    "url": "https://nda-clause-review-agent.onrender.com/",
    "note": "",
-   "status": "live"
+   "status": "live",
+   "thumb": "img/t/wed-shayan-khan.jpg"
   },
   {
    "id": "wed-noah-king",
@@ -258,7 +274,8 @@ window.SHOWCASE_DATA = {
    "slogan": "A churn-risk analyst agent for a retail business.",
    "url": "https://churn-agent-exgkn7pdwes9ttr8sn8h8d.streamlit.app/",
    "note": "",
-   "status": "live"
+   "status": "live",
+   "thumb": "img/t/wed-noah-king.jpg"
   },
   {
    "id": "wed-gabriel-kuegah",
@@ -278,7 +295,8 @@ window.SHOWCASE_DATA = {
    "slogan": "A spanish school scout that help planing your study abroad in latin america experience",
    "url": "http://www.juni.lol/",
    "note": "",
-   "status": "live"
+   "status": "live",
+   "thumb": "img/t/wed-katherine-marroquin.jpg"
   },
   {
    "id": "wed-daniella-mcgonigle",
@@ -288,7 +306,8 @@ window.SHOWCASE_DATA = {
    "slogan": "Packing made easy",
    "url": "https://pckmate.lovable.app",
    "note": "",
-   "status": "live"
+   "status": "live",
+   "thumb": "img/t/wed-daniella-mcgonigle.jpg"
   },
   {
    "id": "wed-aaliya-momin",
@@ -298,7 +317,8 @@ window.SHOWCASE_DATA = {
    "slogan": "Campus tech help, one chat away",
    "url": "https://campus-tech-desk.ai.studio/",
    "note": "",
-   "status": "live"
+   "status": "live",
+   "thumb": "img/t/wed-aaliya-momin.jpg"
   },
   {
    "id": "wed-anaya-moore",
@@ -308,7 +328,8 @@ window.SHOWCASE_DATA = {
    "slogan": "Your go to for car reliability and what to look out for",
    "url": "https://amoore386-torqueintel.static.hf.space/index.html",
    "note": "",
-   "status": "live"
+   "status": "live",
+   "thumb": "img/t/wed-anaya-moore.jpg"
   },
   {
    "id": "wed-sabrina-naseri",
@@ -318,7 +339,8 @@ window.SHOWCASE_DATA = {
    "slogan": "SkinSync reviews your skincare routine, catches ingredients that clash/are used at the wrong time, and tells you what's actually helping your skin.",
    "url": "https://skinsync-1.ai.studio/",
    "note": "",
-   "status": "live"
+   "status": "live",
+   "thumb": "img/t/wed-sabrina-naseri.jpg"
   },
   {
    "id": "wed-david-nguyen",
@@ -332,7 +354,8 @@ window.SHOWCASE_DATA = {
    "images": [
     "img/wed-david-nguyen-1.jpg",
     "img/wed-david-nguyen-2.jpg"
-   ]
+   ],
+   "thumb": "img/t/wed-david-nguyen.jpg"
   },
   {
    "id": "wed-deborah-osime",
@@ -342,7 +365,8 @@ window.SHOWCASE_DATA = {
    "slogan": "Your AI beauty assistant for personalized makeup and shade matching.",
    "url": "https://blendr.ai.studio/",
    "note": "",
-   "status": "live"
+   "status": "live",
+   "thumb": "img/t/wed-deborah-osime.jpg"
   },
   {
    "id": "wed-jaybe-penny",
@@ -352,7 +376,8 @@ window.SHOWCASE_DATA = {
    "slogan": "A one stop shop for all angles of prep for the consulting interview process",
    "url": "https://jaybepenny1.github.io/consulting-interview-coach/",
    "note": "",
-   "status": "live"
+   "status": "live",
+   "thumb": "img/t/wed-jaybe-penny.jpg"
   },
   {
    "id": "wed-jt-rainey",
@@ -382,7 +407,8 @@ window.SHOWCASE_DATA = {
    "slogan": "Personalized fitness and wellness routines designed to fit your life.",
    "url": "https://ai-wellness-planner.ai.studio/",
    "note": "",
-   "status": "live"
+   "status": "live",
+   "thumb": "img/t/wed-kimberly-sanchez-lozada.jpg"
   },
   {
    "id": "wed-hanan-seid",
@@ -392,7 +418,8 @@ window.SHOWCASE_DATA = {
    "slogan": "Plan a trip that fits your budget.",
    "url": "https://screenshot-to-soul-1065.lovable.app/",
    "note": "",
-   "status": "live"
+   "status": "live",
+   "thumb": "img/t/wed-hanan-seid.jpg"
   },
   {
    "id": "wed-christy-sentayehu",
@@ -412,7 +439,8 @@ window.SHOWCASE_DATA = {
    "slogan": "Take back your closet",
    "url": "https://luxestyle-agent-5maeqlcbv77iohivbpvr6d.streamlit.app/",
    "note": "",
-   "status": "live"
+   "status": "live",
+   "thumb": "img/t/wed-maximilian-shenise.jpg"
   },
   {
    "id": "wed-dennis-tran",
@@ -422,7 +450,8 @@ window.SHOWCASE_DATA = {
    "slogan": "Car Care Agent that helps car owners stay on top of maintenance, recalls, and car problems",
    "url": "https://car-care-agent.onrender.com/",
    "note": "",
-   "status": "live"
+   "status": "live",
+   "thumb": "img/t/wed-dennis-tran.jpg"
   },
   {
    "id": "wed-jacky-tran",
@@ -432,7 +461,8 @@ window.SHOWCASE_DATA = {
    "slogan": "Plans change. Your adventure doesn't have to.",
    "url": "https://jtran1591-tripshift.hf.space/",
    "note": "",
-   "status": "live"
+   "status": "live",
+   "thumb": "img/t/wed-jacky-tran.jpg"
   },
   {
    "id": "wed-nhi-vu",
@@ -442,7 +472,8 @@ window.SHOWCASE_DATA = {
    "slogan": "A decision as quick as a coin flip.",
    "url": "https://toss-up.onrender.com/",
    "note": "",
-   "status": "live"
+   "status": "live",
+   "thumb": "img/t/wed-nhi-vu.jpg"
   },
   {
    "id": "wed-safia-yussuf",
@@ -452,7 +483,8 @@ window.SHOWCASE_DATA = {
    "slogan": "Connecting Resources Empowering People.",
    "url": "https://case-hub-classroom-demo-940569033501.us-east1.run.app/",
    "note": "",
-   "status": "live"
+   "status": "live",
+   "thumb": "img/t/wed-safia-yussuf.jpg"
   },
   {
    "id": "wed-emma-zheng",
@@ -462,7 +494,8 @@ window.SHOWCASE_DATA = {
    "slogan": "Making taxes easier to understand",
    "url": "https://pixel-match-pro-49.lovable.app/",
    "note": "",
-   "status": "live"
+   "status": "live",
+   "thumb": "img/t/wed-emma-zheng.jpg"
   },
   {
    "id": "thu-numair-abdulle",
@@ -472,7 +505,8 @@ window.SHOWCASE_DATA = {
    "slogan": "basketball scouting and recruitment system that identifies the best player fit based on performance, playing style and budge",
    "url": "https://hoopscout-ai.streamlit.app/",
    "note": "",
-   "status": "live"
+   "status": "live",
+   "thumb": "img/t/thu-numair-abdulle.jpg"
   },
   {
    "id": "thu-estela-acosta-herrera",
@@ -484,7 +518,8 @@ window.SHOWCASE_DATA = {
    "note": "",
    "status": "live",
    "temp": true,
-   "offwifi": true
+   "offwifi": true,
+   "thumb": "img/t/thu-estela-acosta-herrera.jpg"
   },
   {
    "id": "thu-daniel-adewumi",
@@ -492,7 +527,7 @@ window.SHOWCASE_DATA = {
    "name": "Daniel Adewumi",
    "agent": "Fourth & Stat",
    "slogan": "Stop guessing lines. Start comparing numbers.",
-   "url": "https://ai.studio/apps/c602821e-4eaf-49cb-acb5-66c54299a438",
+   "url": "https://college-football-player-comparison-agent-spo-e1iv-74699004000.us-west1.run.app/",
    "note": "",
    "status": "live"
   },
@@ -502,7 +537,7 @@ window.SHOWCASE_DATA = {
    "name": "Aileen Alcantara",
    "agent": "Supplier Performance",
    "slogan": "An Ai that assists with you picking the right supplier for your company seeing how they perform",
-   "url": "https://ef81e4b4abe8a51f94.gradio.live/",
+   "url": "https://aa4bb0d71f83a60d6a.gradio.live/",
    "note": "",
    "status": "live"
   },
@@ -524,7 +559,8 @@ window.SHOWCASE_DATA = {
    "slogan": "Helps Calculate your final grade score needed based on your current grade, target grade and exam weight, and also creates study plan for said goal grade.",
    "url": "https://igradeguru.ai.studio/",
    "note": "",
-   "status": "live"
+   "status": "live",
+   "thumb": "img/t/thu-kendrick-atamaya.jpg"
   },
   {
    "id": "thu-ty-brown",
@@ -534,8 +570,7 @@ window.SHOWCASE_DATA = {
    "slogan": "An AI bot that helps picking props on Prizepicks and Underdog so that you can actually profit and not lose money",
    "url": "https://a5f5f8837aedd45e13.gradio.live/",
    "note": "",
-   "status": "live",
-   "temp": true
+   "status": "live"
   },
   {
    "id": "thu-imad-cisse",
@@ -555,7 +590,8 @@ window.SHOWCASE_DATA = {
    "slogan": "An Ai that researches sports data for athletes",
    "url": "https://incandescent-kitsune-5c35c5.netlify.app/",
    "note": "",
-   "status": "live"
+   "status": "live",
+   "thumb": "img/t/thu-camren-cobb.jpg"
   },
   {
    "id": "thu-emilio-cruz",
@@ -565,7 +601,8 @@ window.SHOWCASE_DATA = {
    "slogan": "Flip smarter. Know your profit before you sell.",
    "url": "https://profitagent.ai.studio/",
    "note": "",
-   "status": "live"
+   "status": "live",
+   "thumb": "img/t/thu-emilio-cruz.jpg"
   },
   {
    "id": "thu-krislainy-delarosa",
@@ -575,7 +612,8 @@ window.SHOWCASE_DATA = {
    "slogan": "Planora AI turns your assignments, work shifts, and personal commitments into one clear plan.",
    "url": "https://planora-ai-by1t.onrender.com/",
    "note": "",
-   "status": "live"
+   "status": "live",
+   "thumb": "img/t/thu-krislainy-delarosa.jpg"
   },
   {
    "id": "thu-arya-devkota",
@@ -585,7 +623,8 @@ window.SHOWCASE_DATA = {
    "slogan": "A sewing companion that helps with everything to do with sewing, from thread tension to creating garments",
    "url": "https://caliper-atelier.onrender.com/",
    "note": "",
-   "status": "live"
+   "status": "live",
+   "thumb": "img/t/thu-arya-devkota.jpg"
   },
   {
    "id": "thu-jaisuma-faburay",
@@ -595,7 +634,8 @@ window.SHOWCASE_DATA = {
    "slogan": "An AI decision assistant that helps small retailers decide what to restock, which discounts pay off and why profit changed, using their own sales data.",
    "url": "https://jaifaburay--premierpreneur-web.us-east.modal.run/",
    "note": "",
-   "status": "live"
+   "status": "live",
+   "thumb": "img/t/thu-jaisuma-faburay.jpg"
   },
   {
    "id": "thu-sam-fields",
@@ -615,7 +655,8 @@ window.SHOWCASE_DATA = {
    "slogan": "An AI testing team that checks your app's quality and features and reports what's broken.",
    "url": "https://christinafisseha.github.io/qacopilot/",
    "note": "",
-   "status": "live"
+   "status": "live",
+   "thumb": "img/t/thu-christina-fisseha.jpg"
   },
   {
    "id": "thu-vincent-googe",
@@ -636,7 +677,8 @@ window.SHOWCASE_DATA = {
    "url": "https://08c5046bfe33a18274.gradio.live/",
    "note": "",
    "status": "live",
-   "temp": true
+   "temp": true,
+   "thumb": "img/t/thu-jonathan-guest.jpg"
   },
   {
    "id": "thu-kevin-ho",
@@ -646,7 +688,8 @@ window.SHOWCASE_DATA = {
    "slogan": "An AI agent that guides beginners in cybersecurity through qualitative reasoning and quantitative risk assessment",
    "url": "https://kho24.github.io/RiskPilot/",
    "note": "",
-   "status": "live"
+   "status": "live",
+   "thumb": "img/t/thu-kevin-ho.jpg"
   },
   {
    "id": "thu-nathan-huynh",
@@ -666,17 +709,19 @@ window.SHOWCASE_DATA = {
    "slogan": "AI-powered documentation quality management agent",
    "url": "https://huggingface.co/spaces/Saradghine/documentation-review-agent",
    "note": "",
-   "status": "live"
+   "status": "live",
+   "thumb": "img/t/thu-sara-jean-charles.jpg"
   },
   {
    "id": "thu-saron-lakew",
    "section": "thu",
    "name": "Saron Lakew",
-   "agent": "carer match AI",
+   "agent": "career match AI",
    "slogan": "Find your next early career oppertunity today!",
    "url": "https://careermatch-ai-saron.streamlit.app/",
    "note": "",
-   "status": "live"
+   "status": "live",
+   "thumb": "img/t/thu-saron-lakew.jpg"
   },
   {
    "id": "thu-sang-le",
@@ -706,8 +751,7 @@ window.SHOWCASE_DATA = {
    "slogan": "Upselling agent",
    "url": "https://7187361f28e3e8d66c.gradio.live/",
    "note": "",
-   "status": "live",
-   "temp": true
+   "status": "live"
   },
   {
    "id": "thu-karan-menon",
@@ -717,17 +761,18 @@ window.SHOWCASE_DATA = {
    "slogan": "An agentic tool that helps create and organize study plans in ways tailored to you.",
    "url": "https://study-agent-production-e448fd94.up.railway.app/",
    "note": "",
-   "status": "live"
+   "status": "live",
+   "thumb": "img/t/thu-karan-menon.jpg"
   },
   {
    "id": "thu-sanjana-menon",
    "section": "thu",
    "name": "Sanjana Menon",
-   "agent": "",
-   "slogan": "",
-   "url": "",
+   "agent": "CaseCoach",
+   "slogan": "CaseCoach is an AI agent that takes a business case and returns a recommended strategy, as well as a critique of its weak points.",
+   "url": "http://127.0.0.1:7860/",
    "note": "",
-   "status": "pending"
+   "status": "live"
   },
   {
    "id": "thu-shafin-mrinmoy",
@@ -737,7 +782,8 @@ window.SHOWCASE_DATA = {
    "slogan": "CareerPath AI finds and ranks job matches, identifies resume gaps, and drafts follow-up emails.",
    "url": "https://careerpath-ai-workbench.finalweaver7.chatgpt.site/",
    "note": "",
-   "status": "live"
+   "status": "live",
+   "thumb": "img/t/thu-shafin-mrinmoy.jpg"
   },
   {
    "id": "thu-caleb-muah",
@@ -745,7 +791,7 @@ window.SHOWCASE_DATA = {
    "name": "Caleb Muah",
    "agent": "AutoTriage",
    "slogan": "an Ai that helps you narrow down the problem before you throw money at the car",
-   "url": "https://opal.google/app/1dAgi5XoGmhHLX5d9MZUzQ7oIRMMnrac4",
+   "url": "https://ai.studio/apps/cb5583f1-5096-4e41-bfce-266164ee2cb4",
    "note": "",
    "status": "live"
   },
@@ -757,7 +803,8 @@ window.SHOWCASE_DATA = {
    "slogan": "Your meeting's backend",
    "url": "https://box-score-a28r.onrender.com/",
    "note": "",
-   "status": "live"
+   "status": "live",
+   "thumb": "img/t/thu-namdi-nantambu.jpg"
   },
   {
    "id": "thu-jemima-ngomba-kabamba",
@@ -767,7 +814,8 @@ window.SHOWCASE_DATA = {
    "slogan": "Share your tasks, team and deadline and get a fair workload split, a schedule, and a plan you approve before it's final.",
    "url": "https://group-project-coordinator.onrender.com/?__theme=light",
    "note": "",
-   "status": "live"
+   "status": "live",
+   "thumb": "img/t/thu-jemima-ngomba-kabamba.jpg"
   },
   {
    "id": "thu-haonam-nguyen",
@@ -778,8 +826,8 @@ window.SHOWCASE_DATA = {
    "url": "https://bullring-hankering-silent.ngrok-free.dev/",
    "note": "",
    "status": "live",
-   "temp": true,
-   "offwifi": true
+   "offwifi": true,
+   "thumb": "img/t/thu-haonam-nguyen.jpg"
   },
   {
    "id": "thu-emily-nguyen",
@@ -789,7 +837,8 @@ window.SHOWCASE_DATA = {
    "slogan": "An AI decision agent determine your finance choices based of your situation",
    "url": "https://thefinsight.streamlit.app/",
    "note": "",
-   "status": "live"
+   "status": "live",
+   "thumb": "img/t/thu-emily-nguyen.jpg"
   },
   {
    "id": "thu-afope-olumide",
@@ -799,7 +848,8 @@ window.SHOWCASE_DATA = {
    "slogan": "Where Skills Meet Opportunities( AI System that reviews resumes and provides a potential match based on similarity)",
    "url": "https://lustrous-sable-501b7c.netlify.app/",
    "note": "",
-   "status": "live"
+   "status": "live",
+   "thumb": "img/t/thu-afope-olumide.jpg"
   },
   {
    "id": "thu-david-ore",
@@ -810,7 +860,7 @@ window.SHOWCASE_DATA = {
    "url": "https://843eb1b1246c4c2e7f.gradio.live/",
    "note": "",
    "status": "live",
-   "temp": true
+   "thumb": "img/t/thu-david-ore.jpg"
   },
   {
    "id": "thu-sharif-oseitutu",
@@ -820,7 +870,8 @@ window.SHOWCASE_DATA = {
    "slogan": "An AI agent that reads your lab results and presents Information in 8th grade level clarity, Gives Advice and questions for a doctor based on the lab information provided.",
    "url": "https://radiant-dodol-0f23a4.netlify.app",
    "note": "",
-   "status": "live"
+   "status": "live",
+   "thumb": "img/t/thu-sharif-oseitutu.jpg"
   },
   {
    "id": "thu-erik-perez",
@@ -830,7 +881,8 @@ window.SHOWCASE_DATA = {
    "slogan": "Assess the weather conditions of logisitcs routes.",
    "url": "https://weather-situational-awareness.ai.studio",
    "note": "",
-   "status": "live"
+   "status": "live",
+   "thumb": "img/t/thu-erik-perez.jpg"
   },
   {
    "id": "thu-t-darius-reed",
@@ -840,7 +892,8 @@ window.SHOWCASE_DATA = {
    "slogan": "Children are the future, help them build theirs early.",
    "url": "https://educommai-2-nsncrojdht98imtrnd99sw.streamlit.app/",
    "note": "",
-   "status": "live"
+   "status": "live",
+   "thumb": "img/t/thu-t-darius-reed.jpg"
   },
   {
    "id": "thu-khaliyah-reynolds",
@@ -850,7 +903,8 @@ window.SHOWCASE_DATA = {
    "slogan": "Autonomous Al Agent system that researches, stress-tests, and builds launch-ready startup blueprints.",
    "url": "https://autolaunch-ai.ai.studio/",
    "note": "",
-   "status": "live"
+   "status": "live",
+   "thumb": "img/t/thu-khaliyah-reynolds.jpg"
   },
   {
    "id": "thu-kasheef-richards",
@@ -858,10 +912,9 @@ window.SHOWCASE_DATA = {
    "name": "Kasheef Richards",
    "agent": "DAITA",
    "slogan": "DAITA is a conversational data science workspace that helps users explore, prepare, visualize, and model data through chat and voice, with editable Python code and built-in validation.",
-   "url": "https://shifter-subtly-speak.ngrok-free.dev",
+   "url": "https://shifter-subtly-speak.ngrok-free.dev/",
    "note": "",
    "status": "live",
-   "temp": true,
    "offwifi": true
   },
   {
@@ -872,8 +925,7 @@ window.SHOWCASE_DATA = {
    "slogan": "communication organizer agent",
    "url": "https://divine-removal-solely-due.trycloudflare.com/",
    "note": "",
-   "status": "live",
-   "temp": true
+   "status": "live"
   },
   {
    "id": "thu-eduardo-silviano-martinez",
@@ -890,10 +942,11 @@ window.SHOWCASE_DATA = {
    "section": "thu",
    "name": "Jayla Thomas",
    "agent": "MealMind",
-   "slogan": "Meal Planner for brekfeast, lunch, dinner",
+   "slogan": "Meal Planner that can plan brekfeast, lunch, dinner on a budget",
    "url": "https://mealmind-cfqi.onrender.com/",
    "note": "",
-   "status": "live"
+   "status": "live",
+   "thumb": "img/t/thu-jayla-thomas.jpg"
   },
   {
    "id": "thu-kelly-tran",
@@ -904,7 +957,7 @@ window.SHOWCASE_DATA = {
    "url": "https://b8e99e074302073a94.gradio.live",
    "note": "",
    "status": "live",
-   "temp": true
+   "thumb": "img/t/thu-kelly-tran.jpg"
   },
   {
    "id": "thu-tina-tran",
@@ -934,7 +987,8 @@ window.SHOWCASE_DATA = {
    "slogan": "Legal guidance made easy and accessible",
    "url": "https://lawgiclegal.netlify.app/",
    "note": "",
-   "status": "live"
+   "status": "live",
+   "thumb": "img/t/thu-lauryn-white.jpg"
   },
   {
    "id": "thu-micah-williams",
@@ -944,7 +998,8 @@ window.SHOWCASE_DATA = {
    "slogan": "AI-powered intake · Real-time parts tracking · Happy customers — all in one platform built for the shop floo",
    "url": "https://shop-os-class.vercel.app/",
    "note": "",
-   "status": "live"
+   "status": "live",
+   "thumb": "img/t/thu-micah-williams.jpg"
   }
  ]
 };

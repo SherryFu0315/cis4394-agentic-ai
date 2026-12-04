@@ -30,6 +30,11 @@
 .crowd .dots i.on{background:var(--blue)}
 .crowd.busy{color:var(--red)}
 .crowd.busy .dots i.on{background:var(--red)}
+.booth .head{display:flex;gap:12px;align-items:center;margin-top:4px}
+.booth .head .ttl{min-width:0;flex:1}
+.booth .head h3{margin:0}
+.booth .thumb{flex:0 0 120px;width:120px;height:75px;border-radius:9px;border:1px solid var(--line);object-fit:cover;object-position:top;background:#fff;display:block}
+.booth .thumb.mono{display:flex;align-items:center;justify-content:center;border:0;background:linear-gradient(135deg,#0039a6,#001a52);color:#ffd23a;font-weight:700;font-size:26px;letter-spacing:.04em}
 .booth h3{margin:4px 0 0;font-size:var(--fs-l);line-height:1.25}
 .booth h3 .reserved{color:var(--muted);font-weight:500}
 .booth .slogan{margin:0;font-size:var(--fs-s);color:var(--ink);min-height:1.5em}
