@@ -72,10 +72,10 @@
   var state = { section: SEC[hash] ? hash : 'all', liveOnly: false, q: '', sort: 'shuffle' };
   function rank(p) { return p.status === 'live' ? 0 : p.status === 'registered' ? 1 : 2; }
   function cmp(a, b) {
+    if (!!a.local !== !!b.local) return a.local ? 1 : -1;   /* agents that run on the builder's laptop go last */
     if (state.sort === 'name') return byLast(a, b);
     if (state.sort === 'agent') return (a.agent || '￿').localeCompare(b.agent || '￿');
     var ra = rank(a), rb = rank(b); if (ra !== rb) return ra - rb;
-    if (ra === 0 && !!a.temp !== !!b.temp) return a.temp ? -1 : 1;   /* temporary links first: they may be gone later */
     if (state.sort === 'crowd') { var ca = count(a.id), cb = count(b.id); if (ca !== cb) return ca - cb; }
     if (state.sort === 'fewest') { var fa = rc(a.id), fb = rc(b.id); if (fa !== fb) return fa - fb; }
     return shuffleRank[a.id] - shuffleRank[b.id];
@@ -84,7 +84,7 @@
     var q = state.q.trim().toLowerCase();
     return P.filter(function (p) {
       if (state.section !== 'all' && p.section !== state.section) return false;
-      if (state.liveOnly && p.status !== 'live') return false;
+      if (state.liveOnly && (p.status !== 'live' || p.local)) return false;
       if (q && (p.name + ' ' + p.agent + ' ' + p.slogan).toLowerCase().indexOf(q) < 0) return false;
       return true;
     }).sort(cmp);
@@ -119,8 +119,7 @@
     } else {
       h += '<div class="head">' + thumbHtml(p) + '<div class="ttl"><h3>' + esc(p.agent || 'Untitled agent') + '</h3><p class="by">by ' + esc(p.name) + '</p></div></div>';
       h += '<p class="slogan">' + esc(p.slogan) + '</p>';
-      if (p.temp) h += '<p class="temp" title="This link only works while the builder keeps the app running">Temporary link · review this one now</p>';
-      if (p.offwifi) h += '<p class="temp wifi" title="The campus network blocks part of this link">Blank on campus Wi-Fi · open it on mobile data</p>';
+      if (p.local) h += '<p class="note local">This agent runs on the builder’s own laptop. To see it run, contact the instructor.</p>';
       if (p.note) h += '<p class="note">Note from the builder: ' + esc(p.note) + '</p>';
       if (p.images && p.images.length) {
         h += '<div class="shots">';
@@ -129,7 +128,9 @@
       }
     }
     h += '<div class="actions">';
-    if (p.status === 'live') {
+    if (p.status === 'live' && p.local) {
+      if (rv && me === p.id) h += '<span class="dim">Your booth</span>';
+    } else if (p.status === 'live') {
       h += '<a class="open' + (v ? ' again' : '') + '" href="' + esc(p.url) + '" target="_blank" rel="noopener noreferrer" data-open="' + esc(p.id) + '">' + (v ? 'Open again ↗' : 'Open the agent ↗') + '</a>';
       if (rv) {
         if (me === p.id) h += '<span class="dim">Your booth</span>';
@@ -190,7 +191,7 @@
   function renderCrowdBoard() {
     var box = $('#scCrowd');
     if (!presenceOn()) { box.hidden = true; return; }
-    var live = P.filter(function (p) { return p.status === 'live'; });
+    var live = P.filter(function (p) { return p.status === 'live' && !p.local; });
     if (!live.length) { box.hidden = true; return; }
     var total = 0; live.forEach(function (p) { total += count(p.id); });
     var quiet = live.filter(function (p) { return count(p.id) === 0; });
@@ -235,8 +236,8 @@
     setTimeout(function () { el.classList.remove('pick'); }, 6000);
   }
   function surprise() {
-    var pool = visible().filter(function (p) { return p.status === 'live' && p.id !== me; });
-    if (!pool.length) pool = P.filter(function (p) { return p.status === 'live' && p.id !== me; });
+    var pool = visible().filter(function (p) { return p.status === 'live' && !p.local && p.id !== me; });
+    if (!pool.length) pool = P.filter(function (p) { return p.status === 'live' && !p.local && p.id !== me; });
     if (!pool.length) return;
     if (reviewsOn() && ALL && mySection()) { var own = pool.filter(function (p) { return p.section === mySection() && !rated[p.id]; }); if (own.length) pool = own; }
     var fresh = pool.filter(function (p) { return !visited[p.id] && !(reviewsOn() && rated[p.id]); }); if (fresh.length) pool = fresh;

@@ -1,5 +1,5 @@
 window.SHOWCASE_DATA = {
- "generated": "2026-12-03 21:47",
+ "generated": "2026-12-03 21:50",
  "sections": [
   {
    "id": "wed",
@@ -123,7 +123,8 @@ window.SHOWCASE_DATA = {
    "slogan": "Turning unexpected flight disruptions into smarter, less stressful travel decisions.",
    "url": "https://800edf68cb7d32a329.gradio.live/",
    "note": "",
-   "status": "live"
+   "status": "live",
+   "local": true
   },
   {
    "id": "wed-mykai-chambers-wilson",
@@ -156,7 +157,7 @@ window.SHOWCASE_DATA = {
    "url": "https://a8c02838ef19277fb6.gradio.live/",
    "note": "",
    "status": "live",
-   "temp": true,
+   "local": true,
    "thumb": "img/t/wed-innaamin-chowdhury.jpg"
   },
   {
@@ -200,7 +201,8 @@ window.SHOWCASE_DATA = {
    "slogan": "Your personal shopping assistant that searches and compares catalog items by store, brand, and budget.",
    "url": "https://bdc3e3c6317ae9bbcb.gradio.live/?__theme=light",
    "note": "",
-   "status": "live"
+   "status": "live",
+   "local": true
   },
   {
    "id": "wed-sarah-howington",
@@ -253,7 +255,8 @@ window.SHOWCASE_DATA = {
    "slogan": "AI translation and assistance for Umrah and Hajj pilgrims in Makkah and Madinah.",
    "url": "https://67c07fd8beb4cb2c41.gradio.live/",
    "note": "",
-   "status": "live"
+   "status": "live",
+   "local": true
   },
   {
    "id": "wed-shayan-khan",
@@ -387,7 +390,8 @@ window.SHOWCASE_DATA = {
    "slogan": "Turn verified company research into personalized sales outreach.",
    "url": "https://98987be161d46b523d.gradio.live/",
    "note": "",
-   "status": "live"
+   "status": "live",
+   "local": true
   },
   {
    "id": "wed-divya-rangavajhula",
@@ -397,7 +401,9 @@ window.SHOWCASE_DATA = {
    "slogan": "Turn your current experience into a clear roadmap for your future career.",
    "url": "https://3b328440eabf21755d.gradio.live/",
    "note": "",
-   "status": "live"
+   "status": "live",
+   "local": true,
+   "thumb": "img/t/wed-divya-rangavajhula.jpg"
   },
   {
    "id": "wed-kimberly-sanchez-lozada",
@@ -429,7 +435,8 @@ window.SHOWCASE_DATA = {
    "slogan": "Where Ideas, Become Businesses",
    "url": "https://7fdacf8f8b1ecc1454.gradio.live/",
    "note": "",
-   "status": "live"
+   "status": "live",
+   "local": true
   },
   {
    "id": "wed-maximilian-shenise",
@@ -517,8 +524,7 @@ window.SHOWCASE_DATA = {
    "url": "https://deport-sacred-legibly.ngrok-free.dev/",
    "note": "",
    "status": "live",
-   "temp": true,
-   "offwifi": true,
+   "local": true,
    "thumb": "img/t/thu-estela-acosta-herrera.jpg"
   },
   {
@@ -540,7 +546,7 @@ window.SHOWCASE_DATA = {
    "url": "https://aa4bb0d71f83a60d6a.gradio.live/",
    "note": "",
    "status": "live",
-   "temp": true
+   "local": true
   },
   {
    "id": "thu-yusra-ali",
@@ -571,7 +577,8 @@ window.SHOWCASE_DATA = {
    "slogan": "An AI bot that helps picking props on Prizepicks and Underdog so that you can actually profit and not lose money",
    "url": "https://a5f5f8837aedd45e13.gradio.live/",
    "note": "",
-   "status": "live"
+   "status": "live",
+   "local": true
   },
   {
    "id": "thu-imad-cisse",
@@ -646,7 +653,8 @@ window.SHOWCASE_DATA = {
    "slogan": "An agent that investigates consumer health claims using PubMed research and FDA and FTC guidance, then explains the evidence.",
    "url": "https://547f12a5cfcbcb9239.gradio.live/",
    "note": "",
-   "status": "live"
+   "status": "live",
+   "local": true
   },
   {
    "id": "thu-christina-fisseha",
@@ -678,7 +686,7 @@ window.SHOWCASE_DATA = {
    "url": "https://08c5046bfe33a18274.gradio.live/",
    "note": "",
    "status": "live",
-   "temp": true,
+   "local": true,
    "thumb": "img/t/thu-jonathan-guest.jpg"
   },
   {
@@ -752,7 +760,8 @@ window.SHOWCASE_DATA = {
    "slogan": "Upselling agent",
    "url": "https://7187361f28e3e8d66c.gradio.live/",
    "note": "",
-   "status": "live"
+   "status": "live",
+   "local": true
   },
   {
    "id": "thu-karan-menon",
@@ -827,7 +836,7 @@ window.SHOWCASE_DATA = {
    "url": "https://bullring-hankering-silent.ngrok-free.dev/",
    "note": "",
    "status": "live",
-   "offwifi": true,
+   "local": true,
    "thumb": "img/t/thu-haonam-nguyen.jpg"
   },
   {
@@ -861,6 +870,7 @@ window.SHOWCASE_DATA = {
    "url": "https://843eb1b1246c4c2e7f.gradio.live/",
    "note": "",
    "status": "live",
+   "local": true,
    "thumb": "img/t/thu-david-ore.jpg"
   },
   {
@@ -916,8 +926,7 @@ window.SHOWCASE_DATA = {
    "url": "https://shifter-subtly-speak.ngrok-free.dev/",
    "note": "",
    "status": "live",
-   "temp": true,
-   "offwifi": true
+   "local": true
   },
   {
    "id": "thu-myiah-roseman",
@@ -927,7 +936,8 @@ window.SHOWCASE_DATA = {
    "slogan": "communication organizer agent",
    "url": "https://divine-removal-solely-due.trycloudflare.com/",
    "note": "",
-   "status": "live"
+   "status": "live",
+   "local": true
   },
   {
    "id": "thu-eduardo-silviano-martinez",
@@ -959,7 +969,7 @@ window.SHOWCASE_DATA = {
    "url": "https://b8e99e074302073a94.gradio.live",
    "note": "",
    "status": "live",
-   "temp": true,
+   "local": true,
    "thumb": "img/t/thu-kelly-tran.jpg"
   },
   {
@@ -970,7 +980,8 @@ window.SHOWCASE_DATA = {
    "slogan": "From prompt to plate, on the daily.",
    "url": "https://0b083ec82bade62b9d.gradio.live",
    "note": "",
-   "status": "live"
+   "status": "live",
+   "local": true
   },
   {
    "id": "thu-kushal-tummala",
