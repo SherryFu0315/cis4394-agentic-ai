@@ -83,6 +83,7 @@
   function visible() {
     var q = state.q.trim().toLowerCase();
     return P.filter(function (p) {
+      if (p.status === 'pending') return false;   /* empty booths are not shown */
       if (state.section !== 'all' && p.section !== state.section) return false;
       if (state.liveOnly && (p.status !== 'live' || p.local)) return false;
       if (q && (p.name + ' ' + p.agent + ' ' + p.slogan).toLowerCase().indexOf(q) < 0) return false;
@@ -157,7 +158,7 @@
   function renderStats() {
     var live = 0, reg = 0, pend = 0;
     P.forEach(function (p) { if (p.status === 'live') live++; else if (p.status === 'registered') reg++; else pend++; });
-    $('#scStats').innerHTML = '<b>' + live + '</b> agent' + (live === 1 ? '' : 's') + ' live · <b>' + reg + '</b> registered, link coming · <b>' + pend + '</b> booth' + (pend === 1 ? '' : 's') + ' still open' + (D.generated ? ' · sheet synced ' + esc(fmtWhen(D.generated)) : '');
+    $('#scStats').innerHTML = '<b>' + (live + reg) + '</b> agents' + (D.generated ? ' · sheet synced ' + esc(fmtWhen(D.generated)) : '');
     var help = [];
     if (reviewsOn()) help.push((ALL ? 'Review every live agent in your section' : 'Review at least ' + RV.target + ' agents') + ': open one, give it a fair task and an unfair one, then press Rate this agent. Scores and comments go to Dr. Fu only. Each booth shows how many reviews it has, so start with the ones that need some.');
     if (presenceOn()) help.push('The count on each booth is how many people have that agent open from this page right now.');
@@ -183,7 +184,8 @@
     pp2.hidden = false;
   }
   function renderTabs() {
-    var tabs = [{ id: 'all', label: 'All', n: P.length }].concat(D.sections.map(function (s) { return { id: s.id, label: s.label, n: s.total }; }));
+    var shown = P.filter(function (p) { return p.status !== 'pending'; });
+    var tabs = [{ id: 'all', label: 'All', n: shown.length }].concat(D.sections.map(function (s) { return { id: s.id, label: s.label, n: shown.filter(function (p) { return p.section === s.id; }).length }; }));
     $('#scTabs').innerHTML = tabs.map(function (t) {
       return '<button type="button" class="tab' + (state.section === t.id ? ' active' : '') + '" data-sec="' + esc(t.id) + '">' + esc(t.label) + ' <span class="n">(' + t.n + ')</span></button>';
     }).join('');
