@@ -1,5 +1,5 @@
 window.SHOWCASE_DATA = {
- "generated": "2026-12-03 20:26",
+ "generated": "2026-12-03 21:47",
  "sections": [
   {
    "id": "wed",
@@ -539,7 +539,8 @@ window.SHOWCASE_DATA = {
    "slogan": "An Ai that assists with you picking the right supplier for your company seeing how they perform",
    "url": "https://aa4bb0d71f83a60d6a.gradio.live/",
    "note": "",
-   "status": "live"
+   "status": "live",
+   "temp": true
   },
   {
    "id": "thu-yusra-ali",
@@ -915,6 +916,7 @@ window.SHOWCASE_DATA = {
    "url": "https://shifter-subtly-speak.ngrok-free.dev/",
    "note": "",
    "status": "live",
+   "temp": true,
    "offwifi": true
   },
   {
@@ -957,6 +959,7 @@ window.SHOWCASE_DATA = {
    "url": "https://b8e99e074302073a94.gradio.live",
    "note": "",
    "status": "live",
+   "temp": true,
    "thumb": "img/t/thu-kelly-tran.jpg"
   },
   {

@@ -67,9 +67,9 @@
   for (var i = order.length - 1; i > 0; i--) { var j = Math.floor(rng() * (i + 1)); var tmp = order[i]; order[i] = order[j]; order[j] = tmp; }
   var shuffleRank = {}; order.forEach(function (idx, rk) { shuffleRank[P[idx].id] = rk; });
 
-  /* default section: Wednesday, or Thursday on a Thursday; #wed, #thu and #all force one */
+  /* default section: All; #wed and #thu force one */
   var hash = (location.hash || '').replace('#', '');
-  var state = { section: SEC[hash] ? hash : (hash === 'all' ? 'all' : (new Date().getDay() === 4 && SEC.thu ? 'thu' : (SEC.wed ? 'wed' : 'all'))), liveOnly: false, q: '', sort: 'shuffle' };
+  var state = { section: SEC[hash] ? hash : 'all', liveOnly: false, q: '', sort: 'shuffle' };
   function rank(p) { return p.status === 'live' ? 0 : p.status === 'registered' ? 1 : 2; }
   function cmp(a, b) {
     if (state.sort === 'name') return byLast(a, b);
