@@ -137,7 +137,6 @@
         else h += '<button class="rate" type="button" data-rate="' + esc(p.id) + '">Rate this agent</button>';
       }
       h += '<button class="mini" type="button" data-qr="' + esc(p.id) + '" aria-label="QR code for ' + esc(p.agent) + '">QR</button>';
-      h += '<button class="mini" type="button" data-copy="' + esc(p.id) + '">Copy link</button>';
     } else if (p.status === 'registered') {
       h += '<span class="dim">Link coming</span>';
     }
