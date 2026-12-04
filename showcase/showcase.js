@@ -71,6 +71,9 @@
   var hash = (location.hash || '').replace('#', '');
   var state = { section: SEC[hash] ? hash : 'all', liveOnly: false, q: '', sort: 'shuffle' };
   function rank(p) { return p.status === 'live' ? 0 : p.status === 'registered' ? 1 : 2; }
+  /* default order: a hand-picked run of polished landing pages, then every booth with a screenshot, then the rest */
+  var PICKS = ["thu-lauryn-white", "wed-justin-chen", "wed-ilma-ahmed", "wed-nayab-butt", "wed-lucky-dang", "wed-deborah-osime", "thu-arya-devkota", "wed-hanan-seid", "wed-joshua-brooks", "wed-katherine-marroquin", "wed-mozeed-animashaun", "thu-khaliyah-reynolds", "thu-micah-williams", "wed-ismahaan-ali", "wed-anaya-moore", "thu-camren-cobb", "wed-nhi-vu", "wed-sabrina-naseri", "wed-emma-zheng", "wed-aaliya-momin", "wed-ehiremen-ehikhamenor", "thu-emily-nguyen", "thu-kendrick-atamaya", "thu-jayla-thomas", "wed-daniella-mcgonigle", "thu-krislainy-delarosa", "wed-sarah-howington", "wed-kavin-kannan", "wed-jacky-tran", "wed-kimberly-sanchez-lozada"];
+  function look(p) { var i = PICKS.indexOf(p.id); return i >= 0 ? i : (p.thumb ? 500 : 900); }
   function cmp(a, b) {
     if (!!a.local !== !!b.local) return a.local ? 1 : -1;   /* agents that run on the builder's laptop go last */
     if (state.sort === 'name') return byLast(a, b);
@@ -78,6 +81,7 @@
     var ra = rank(a), rb = rank(b); if (ra !== rb) return ra - rb;
     if (state.sort === 'crowd') { var ca = count(a.id), cb = count(b.id); if (ca !== cb) return ca - cb; }
     if (state.sort === 'fewest') { var fa = rc(a.id), fb = rc(b.id); if (fa !== fb) return fa - fb; }
+    if (state.sort === 'shuffle') { var la = look(a), lb = look(b); if (la !== lb) return la - lb; }
     return shuffleRank[a.id] - shuffleRank[b.id];
   }
   function visible() {
