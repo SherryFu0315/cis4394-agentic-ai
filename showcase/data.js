@@ -1,5 +1,5 @@
 window.SHOWCASE_DATA = {
- "generated": "2026-12-03 21:50",
+ "generated": "2026-12-04 22:09",
  "sections": [
   {
    "id": "wed",
@@ -14,7 +14,7 @@ window.SHOWCASE_DATA = {
    "label": "Thursday 4:30",
    "short": "Thu",
    "total": 47,
-   "live": 44,
+   "live": 45,
    "registered": 0
   }
  ],
@@ -343,7 +343,8 @@ window.SHOWCASE_DATA = {
    "url": "https://skinsync-1.ai.studio/",
    "note": "",
    "status": "live",
-   "thumb": "img/t/wed-sabrina-naseri.jpg"
+   "thumb": "img/t/wed-sabrina-naseri.jpg",
+   "video": "vid/wed-sabrina-naseri.mp4"
   },
   {
    "id": "wed-david-nguyen",
@@ -575,7 +576,7 @@ window.SHOWCASE_DATA = {
    "name": "Ty Brown",
    "agent": "PropScout",
    "slogan": "An AI bot that helps picking props on Prizepicks and Underdog so that you can actually profit and not lose money",
-   "url": "https://a5f5f8837aedd45e13.gradio.live/",
+   "url": "https://202d5cbf4603366d55.gradio.live",
    "note": "",
    "status": "live",
    "local": true
@@ -987,11 +988,11 @@ window.SHOWCASE_DATA = {
    "id": "thu-kushal-tummala",
    "section": "thu",
    "name": "Kushal Tummala",
-   "agent": "",
-   "slogan": "",
-   "url": "",
+   "agent": "WakeWise Smart Alarm",
+   "slogan": "AI Agent System that takes inputs of origin, destination, arrival time, preparation time as well as sleep, routes traffic data and returns optimal wake-up times to an ESP32 alarm",
+   "url": "https://smartalarm-pwkntxgybmqz38fk2go6tq.streamlit.app/",
    "note": "",
-   "status": "pending"
+   "status": "live"
   },
   {
    "id": "thu-lauryn-white",

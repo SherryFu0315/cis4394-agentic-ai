@@ -146,6 +146,7 @@
     } else if (p.status === 'registered') {
       h += '<span class="dim">Link coming</span>';
     }
+    if (p.video) h += '<a class="mini" href="' + esc(p.video) + '" target="_blank" rel="noopener" data-video="' + esc(p.id) + '">Watch the demo ▶</a>';
     if (v) h += '<button class="mini" type="button" data-unvisit="' + esc(p.id) + '" aria-label="Remove the visited stamp">Unstamp</button>';
     h += '</div>';
     if (v) h += '<span class="stamp" aria-hidden="true">Visited</span>';

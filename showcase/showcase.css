@@ -49,8 +49,8 @@
 .booth .actions a.open:hover{background:#002a7a}
 .booth .actions a.open.again{background:var(--panel);color:var(--blue);border:1px solid var(--blue)}
 .booth .actions .dim{font-size:var(--fs-s);color:var(--muted);border:1px dashed var(--line2);border-radius:9px;padding:8px 14px}
-.booth .actions button.mini{border:1px solid var(--line);background:var(--panel);border-radius:9px;padding:8px 11px;font:inherit;font-size:var(--fs-xs);font-weight:600;color:var(--muted);cursor:pointer}
-.booth .actions button.mini:hover{border-color:var(--blue);color:var(--blue)}
+.booth .actions button.mini,.booth .actions a.mini{border:1px solid var(--line);background:var(--panel);border-radius:9px;padding:8px 11px;font:inherit;font-size:var(--fs-xs);font-weight:600;color:var(--muted);cursor:pointer}
+.booth .actions button.mini:hover,.booth .actions a.mini:hover{border-color:var(--blue);color:var(--blue)}
 .booth .stamp{position:absolute;top:14px;right:16px;transform:rotate(-8deg);border:2px solid var(--red);color:var(--red);border-radius:6px;padding:1px 8px;font-size:var(--fs-xs);font-weight:800;letter-spacing:.14em;text-transform:uppercase;opacity:.85;pointer-events:none}
 .booth.visited .top{padding-right:92px}
 .sc-empty{padding:40px 0;color:var(--muted);text-align:center}
@@ -99,3 +99,4 @@ dialog.who .preview{margin:10px 0 0;padding:10px 12px;background:var(--blue-soft
 .booth .temp.wifi{background:#e3edff;color:#12397a;border-color:#8fb0ea}
 
 .booth .note.local{font-style:normal;color:var(--ink);background:var(--paper,#f4f1ea);border:1px solid var(--line);border-radius:8px;padding:8px 10px;margin-top:6px}
+.booth .actions a.mini{text-decoration:none;display:inline-block}
