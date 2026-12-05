@@ -1,5 +1,5 @@
 window.SHOWCASE_DATA = {
- "generated": "2026-12-04 22:09",
+ "generated": "2026-12-05 02:06",
  "sections": [
   {
    "id": "wed",
@@ -992,7 +992,8 @@ window.SHOWCASE_DATA = {
    "slogan": "AI Agent System that takes inputs of origin, destination, arrival time, preparation time as well as sleep, routes traffic data and returns optimal wake-up times to an ESP32 alarm",
    "url": "https://smartalarm-pwkntxgybmqz38fk2go6tq.streamlit.app/",
    "note": "",
-   "status": "live"
+   "status": "live",
+   "thumb": "img/t/thu-kushal-tummala.jpg"
   },
   {
    "id": "thu-lauryn-white",
