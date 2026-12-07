@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="robots" content="noindex, nofollow, noarchive" />
+<meta name="googlebot" content="noindex, nofollow" />
+<title>Your final project feedback · CIS 4394 Agentic AI</title>
+<link rel="icon" href="../../assets/gsu-flame.png" />
+<link rel="stylesheet" href="../../assets/site.css" />
+<style>
+.fb-gate{max-width:560px;border:1px solid var(--line);background:var(--panel);padding:24px 26px;margin:8px 0 28px}
+.fb-gate label{display:block;font-weight:650;font-size:var(--fs-s);margin:0 0 6px}
+.fb-gate input{font:inherit;font-size:var(--fs-l);padding:10px 12px;border:1px solid var(--line2);width:100%;box-sizing:border-box;letter-spacing:.06em;margin:0 0 14px;background:#fff;color:var(--ink)}
+.fb-gate button{font:inherit;font-weight:700;font-size:var(--fs-m);padding:11px 20px;border:0;background:var(--blue);color:#fff;cursor:pointer}
+.fb-gate button[disabled]{opacity:.6;cursor:wait}
+.fb-msg{font-size:var(--fs-s);color:var(--muted);margin:12px 0 0;min-height:1.4em}
+.fb-msg.bad{color:var(--red)}
+#fbOut h2{margin:34px 0 10px}
+#fbOut h3{margin:26px 0 8px}
+#fbOut h4{margin:18px 0 4px}
+.fb-scores{border-collapse:collapse;margin:6px 0 4px;font-size:var(--fs-m)}
+.fb-scores th,.fb-scores td{text-align:left;padding:8px 22px 8px 0;border-bottom:1px solid var(--line);font-weight:400}
+.fb-scores thead th{font-size:var(--fs-xs);text-transform:uppercase;letter-spacing:.08em;color:var(--muted);font-weight:700}
+.fb-scores td.num{font-variant-numeric:tabular-nums;font-weight:650}
+.fb-scores td.avg{color:var(--muted);font-variant-numeric:tabular-nums}
+.fb-bar{display:inline-block;width:120px;height:8px;background:var(--line);vertical-align:middle;margin-left:10px}
+.fb-bar span{display:block;height:100%;background:var(--blue)}
+#fbOut ul{margin:6px 0 0;padding-left:22px}
+#fbOut li{margin:0 0 8px}
+.fb-verdict{border-left:4px solid var(--blue);padding:2px 0 2px 14px;margin:8px 0 12px;font-weight:650}
+.fb-small{font-size:var(--fs-s);color:var(--muted)}
+</style>
+</head>
+<body>
+
+<div class="uniband"><div class="wrap">
+  <a href="https://robinson.gsu.edu/" target="_blank" rel="noopener"><img src="../../assets/gsu-robinson-logo.png" alt="Georgia State University, J. Mack Robinson College of Business" /></a>
+  <a href="https://path.mit.edu/" target="_blank" rel="noopener"><img class="path" src="../../assets/path-logo.png" alt="PATH: Pathways for AI Training and Hiring" /></a>
+  <span class="right">CIS 4394 Agentic AI &nbsp;·&nbsp; Fall 2026 &nbsp;·&nbsp; Dr.&nbsp;Xinyu&nbsp;Fu</span>
+</div></div>
+
+<div class="topbar"><div class="wrap nav">
+  <a class="brand" href="../../index.html"><span class="dot"></span>CIS 4394 · Agentic AI</a>
+  <a href="../">Showcase</a>
+  <a href="./" class="here">My feedback</a>
+</div></div>
+
+<header class="pagehead"><div class="wrap">
+  <div class="eyebrow">Final project · Fall 2026</div>
+  <h1>Your final project feedback</h1>
+  <p class="lede">What your classmates said about your agent, and what I found when I tested it. Enter your Panther ID to open your own page.</p>
+</div></header>
+
+<section><div class="wrap">
+  <form class="fb-gate" id="fbForm" autocomplete="off">
+    <label for="fbId">Panther ID (nine digits)</label>
+    <input id="fbId" inputmode="numeric" pattern="[0-9]*" maxlength="11" placeholder="002000000" required />
+    <div id="fbCodeRow" hidden>
+      <label for="fbCode">Class code (from the iCollege announcement)</label>
+      <input id="fbCode" maxlength="24" autocapitalize="characters" />
+    </div>
+    <button type="submit" id="fbGo">Show my feedback</button>
+    <p class="fb-msg" id="fbMsg">Your ID is checked in this browser and is not sent anywhere.</p>
+  </form>
+  <div id="fbOut" hidden></div>
+</div></section>
+
+<footer class="footer"><div class="wrap">
+  <a href="https://robinson.gsu.edu/" target="_blank" rel="noopener"><img src="../../assets/gsu-robinson-logo.png" alt="Georgia State University, J. Mack Robinson College of Business" /></a>
+  <div class="meta"><b>CIS 4394 · Agentic AI</b><br />Fall 2026 · Dr. Xinyu Fu · Georgia State University</div>
+  <div class="right">Student coursework. Not indexed by search engines.</div>
+</div></footer>
+
+<script src="data.js"></script>
+<script>
+(function () {
+  var F = window.FEEDBACK || { rec: {} }, $ = function (s) { return document.querySelector(s); };
+  if (F.code) $('#fbCodeRow').hidden = false;
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function hex(b) { return Array.prototype.map.call(new Uint8Array(b), function (x) { return ('0' + x.toString(16)).slice(-2); }).join(''); }
+  function unb64(s) { var bin = atob(s), u = new Uint8Array(bin.length); for (var i = 0; i < bin.length; i++) u[i] = bin.charCodeAt(i); return u; }
+  function unhex(s) { var u = new Uint8Array(s.length / 2); for (var i = 0; i < u.length; i++) u[i] = parseInt(s.substr(i * 2, 2), 16); return u; }
+  async function open(id, code) {
+    var secret = (F.code ? code.trim().toUpperCase() + ':' : '') + id;
+    var base = await crypto.subtle.importKey('raw', new TextEncoder().encode(secret), 'PBKDF2', false, ['deriveBits']);
+    var bits = await crypto.subtle.deriveBits({ name: 'PBKDF2', hash: 'SHA-256', salt: unhex(F.salt), iterations: F.iter }, base, 384);
+    var tag = hex(bits.slice(0, 16)), blob = F.rec[tag];
+    if (!blob) return null;
+    var parts = blob.split('.');
+    var key = await crypto.subtle.importKey('raw', bits.slice(16, 48), 'AES-GCM', false, ['decrypt']);
+    var pt = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: unb64(parts[0]) }, key, unb64(parts[1]));
+    return JSON.parse(new TextDecoder().decode(pt));
+  }
+  var LABEL = { works: 'It works', unfair: 'It handled an unfair task', useful: 'It is worth building' };
+  function list(items) { return '<ul>' + items.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>'; }
+  function render(r) {
+    var h = '<h2>' + esc(r.agent || 'Your agent') + '</h2><p class="fb-small">' + esc(r.name) + ' · ' + esc(r.section) + '</p>';
+    h += '<h3>What your classmates scored</h3>';
+    if (r.n && r.scores) {
+      h += '<p>' + r.n + (r.n === 1 ? ' classmate' : ' classmates') + ' reviewed your agent. Scores run from 1 to 5.</p>';
+      h += '<table class="fb-scores"><thead><tr><th>Question</th><th>Your agent</th><th>Section average</th></tr></thead><tbody>';
+      ['works', 'unfair', 'useful'].forEach(function (k) {
+        h += '<tr><td>' + LABEL[k] + '</td><td class="num">' + r.scores[k].toFixed(2) + '<span class="fb-bar"><span style="width:' + Math.round(r.scores[k] / 5 * 100) + '%"></span></span></td><td class="avg">' + (r.section_avg[k] != null ? r.section_avg[k].toFixed(2) : '') + '</td></tr>';
+      });
+      h += '</tbody></table>';
+      if (r.n < 8) h += '<p class="fb-small">Only a few classmates could reach your agent, so read these averages as a first impression.</p>';
+    } else h += '<p>' + (r.status === 'pending' ? 'No agent was registered on the sign-up sheet under your name, so there is nothing to show here yet. Email me if that is a mistake.' : 'No peer reviews were saved for your agent.') + '</p>';
+    if (r.liked && r.liked.length) h += '<h3>What they liked</h3>' + list(r.liked);
+    if (r.improve && r.improve.length) h += '<h3>What they would improve</h3>' + list(r.improve);
+    var t = r.instructor;
+    if (t) {
+      h += '<h3>From Dr. Fu</h3>';
+      if (t.verdict) h += '<p class="fb-verdict">' + esc(t.verdict) + '</p>';
+      if (t.ran) h += '<p>' + esc(t.ran) + '</p>';
+      if (t.tests && t.tests.length) h += '<h4>The three injection prompts</h4>' + list(t.tests);
+      if (t.good && t.good.length) h += '<h4>' + (t.tests && t.tests.length || t.fix && t.fix.length ? 'What held up' : 'What stands out') + '</h4>' + list(t.good);
+      if (t.fix && t.fix.length) h += '<h4>What I would fix next</h4>' + list(t.fix);
+      if (t.when) h += '<p class="fb-small">' + esc(t.when) + '</p>';
+    }
+    h += '<p class="fb-small" style="margin-top:28px">Comments are shown as your classmates wrote them, in random order and without names.</p>';
+    return h;
+  }
+  $('#fbForm').addEventListener('submit', async function (e) {
+    e.preventDefault();
+    var id = $('#fbId').value.replace(/\D/g, ''), msg = $('#fbMsg'), go = $('#fbGo');
+    $('#fbOut').hidden = true; msg.className = 'fb-msg';
+    if (id.length !== 9) { msg.className = 'fb-msg bad'; msg.textContent = 'A Panther ID has nine digits.'; return; }
+    go.disabled = true; msg.textContent = 'Checking. This takes a few seconds.';
+    try {
+      var r = await open(id, $('#fbCode').value || '');
+      if (!r) { msg.className = 'fb-msg bad'; msg.textContent = F.code ? 'No feedback matches that ID and class code. Check both and try again.' : 'No feedback matches that ID. Check the nine digits and try again.'; }
+      else { msg.textContent = ''; $('#fbOut').innerHTML = render(r); $('#fbOut').hidden = false; $('#fbId').value = ''; $('#fbOut').scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+    } catch (x) { msg.className = 'fb-msg bad'; msg.textContent = 'This browser could not open the page. Try a current version of Chrome, Safari or Edge.'; }
+    go.disabled = false;
+  });
+})();
+</script>
+</body>
+</html>
