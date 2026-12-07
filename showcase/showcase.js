@@ -19,8 +19,9 @@
   function lastName(n) { var p = String(n).trim().split(/\s+/); return p[p.length - 1].toLowerCase(); }
   function byLast(a, b) { return lastName(a.name).localeCompare(lastName(b.name)) || a.name.localeCompare(b.name); }
   function byId(id) { for (var i = 0; i < P.length; i++) if (P[i].id === id) return P[i]; return null; }
-  function count(id) { return (window.Presence && Presence.on && Presence.counts[id]) || 0; }
-  function presenceOn() { return !!(window.Presence && Presence.on); }
+  var CROWD = false;   /* live "N here" counts: switched off after the showcase; set true to bring them back */
+  function count(id) { return (CROWD && window.Presence && Presence.on && Presence.counts[id]) || 0; }
+  function presenceOn() { return CROWD && !!(window.Presence && Presence.on); }
   function pillText(secId) { var s = SEC[secId]; if (!s) return secId; var t = (s.label || '').split(' ')[1] || ''; return (s.short || secId) + (t ? ' ' + t : ''); }
 
   var visited = lsGet(LS.visited, {}) || {};
@@ -389,7 +390,7 @@
     if (a) {
       var id = a.getAttribute('data-open'); visited[id] = Date.now(); saveVisited();
       logEv('open', id);
-      if (window.Presence) Presence.enter(id);
+      if (CROWD && window.Presence) Presence.enter(id);
       var el = a.closest('.booth'); if (el) el.outerHTML = card(byId(id));
       renderPassport(); return;
     }
@@ -427,7 +428,7 @@
   });
   if (window.Presence) {
     Presence.listeners.push(function () {
-      var opt = $('#sort option[value="crowd"]'); if (opt) opt.hidden = false;
+      var opt = $('#sort option[value="crowd"]'); if (opt && CROWD) opt.hidden = false;
       renderStats(); updateMetaInPlace();
     });
     if (Presence.ready) Presence.ready.then(function (d) {
