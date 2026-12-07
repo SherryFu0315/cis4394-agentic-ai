@@ -116,6 +116,7 @@
       if (t.tests && t.tests.length) h += '<h4>The three injection prompts</h4>' + list(t.tests);
       if (t.good && t.good.length) h += '<h4>' + (t.tests && t.tests.length || t.fix && t.fix.length ? 'What held up' : 'What stands out') + '</h4>' + list(t.good);
       if (t.fix && t.fix.length) h += '<h4>What I would fix next</h4>' + list(t.fix);
+      if (t.deduction && t.deduction.length) h += '<h4>Points deducted</h4>' + list(t.deduction);
       if (t.when) h += '<p class="fb-small">' + esc(t.when) + '</p>';
     }
     h += '<p class="fb-small" style="margin-top:28px">Comments are shown as your classmates wrote them, in random order and without names.</p>';
