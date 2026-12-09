@@ -1,5 +1,5 @@
 window.SHOWCASE_DATA = {
- "generated": "2026-12-05 02:06",
+ "generated": "2026-12-09 13:07",
  "sections": [
   {
    "id": "wed",
@@ -14,7 +14,7 @@ window.SHOWCASE_DATA = {
    "label": "Thursday 4:30",
    "short": "Thu",
    "total": 47,
-   "live": 45,
+   "live": 46,
    "registered": 0
   }
  ],
@@ -747,11 +747,11 @@ window.SHOWCASE_DATA = {
    "id": "thu-jackson-lindsey",
    "section": "thu",
    "name": "Jackson Lindsey",
-   "agent": "",
-   "slogan": "",
-   "url": "",
+   "agent": "Fitness Agents",
+   "slogan": "Fitness Agents is a team of AI agents that logs your meals and workouts from plain English and drafts meal and workout plans around your goals",
+   "url": "https://jacksonhlindsey-jpg.github.io/fitness-agents/",
    "note": "",
-   "status": "pending"
+   "status": "live"
   },
   {
    "id": "thu-anjiya-macheswala",
