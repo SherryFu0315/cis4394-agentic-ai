@@ -119,6 +119,10 @@
       if (t.deduction && t.deduction.length) h += '<h4>Points deducted</h4>' + list(t.deduction);
       if (t.when) h += '<p class="fb-small">' + esc(t.when) + '</p>';
     }
+    h += '<h3>Extra credit</h3>';
+    if (r.extra) h += '<p>From the final project you earned ' + esc(String(r.extra.points)) + (r.extra.points === 1 ? ' point' : ' points') + ' of extra credit on your course total. ' + esc(r.extra.why) + '</p>';
+    h += '<p>' + (r.extra ? 'If that is not what you expected, or' : 'If') + ' you think extra credit from the final project is missing, email me by December 12 and say what it was for.</p>';
+    h += '<h3>One more thing</h3><p>If you have not filled out the course evaluation yet, it takes about three minutes: <a href="https://registrar.gsu.edu/registration/student-evaluation-of-faculty/" target="_blank" rel="noopener">Student Evaluation of Faculty</a>. I read every comment, and they shape how this course runs next time.</p>';
     h += '<p class="fb-small" style="margin-top:28px">Comments are shown as your classmates wrote them, in random order and without names.</p>';
     return h;
   }
