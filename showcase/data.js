@@ -1,5 +1,5 @@
 window.SHOWCASE_DATA = {
- "generated": "2026-12-09 13:07",
+ "generated": "2026-12-09 23:30",
  "sections": [
   {
    "id": "wed",
@@ -14,7 +14,7 @@ window.SHOWCASE_DATA = {
    "label": "Thursday 4:30",
    "short": "Thu",
    "total": 47,
-   "live": 46,
+   "live": 47,
    "registered": 0
   }
  ],
@@ -585,11 +585,11 @@ window.SHOWCASE_DATA = {
    "id": "thu-imad-cisse",
    "section": "thu",
    "name": "Imad Cisse",
-   "agent": "",
-   "slogan": "",
-   "url": "",
+   "agent": "ScoutAgent",
+   "slogan": "An AI scout for budget football clubs: one agent finds players in real match data, a second checks every number, and nothing happens without your approval.",
+   "url": "https://scoutagent-icisse1.streamlit.app",
    "note": "",
-   "status": "pending"
+   "status": "live"
   },
   {
    "id": "thu-camren-cobb",
