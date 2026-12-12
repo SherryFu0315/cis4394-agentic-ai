@@ -108,6 +108,19 @@
     } else h += '<p>' + (r.status === 'pending' ? 'No agent was registered on the sign-up sheet under your name, so there is nothing to show here yet. Email me if that is a mistake.' : 'No peer reviews were saved for your agent.') + '</p>';
     if (r.liked && r.liked.length) h += '<h3>What they liked</h3>' + list(r.liked);
     if (r.improve && r.improve.length) h += '<h3>What they would improve</h3>' + list(r.improve);
+    var L = r.late;
+    if (L && L.n) {
+      var one = L.n === 1;
+      h += '<h3>Reviews that came in after the deadline</h3>';
+      h += '<p>' + L.n + (r.n ? ' more' : '') + (one ? ' classmate' : ' classmates') + ' reviewed your agent after the review deadline. ' + (one ? 'That review is' : 'Their reviews are') + ' here for you to read. ' + (one ? 'It is' : 'They are') + ' not in the scores above and ' + (one ? 'does' : 'do') + ' not count toward any grade.</p>';
+      h += '<table class="fb-scores"><thead><tr><th>Question</th><th>After the deadline</th></tr></thead><tbody>';
+      ['works', 'unfair', 'useful'].forEach(function (k) {
+        h += '<tr><td>' + LABEL[k] + '</td><td class="num">' + L.scores[k].toFixed(2) + '<span class="fb-bar"><span style="width:' + Math.round(L.scores[k] / 5 * 100) + '%"></span></span></td></tr>';
+      });
+      h += '</tbody></table>';
+      if (L.liked && L.liked.length) h += '<h4>What they liked</h4>' + list(L.liked);
+      if (L.improve && L.improve.length) h += '<h4>What they would improve</h4>' + list(L.improve);
+    }
     var t = r.instructor;
     if (t) {
       h += '<h3>From Dr. Fu</h3>';
